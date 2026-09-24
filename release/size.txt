@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+   3072	      8	    292	   3372	    d2c	D:\IOT Device\Ch32 RF PCB\.pio\build\release\firmware.elf

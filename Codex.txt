@@ -1,0 +1,592 @@
+You are working on a professional embedded firmware project for a low-cost RF relay daughter board using:
+
+MCU:
+- CH32V003J4M6, SOP-8
+- Operates at 5V
+- Use internal oscillator only
+- No external crystal
+
+RF receiver:
+- LC126-RM-5V
+- 433 MHz ASK/OOK receiver
+- Remote type: EV1527 / EV1537 compatible fixed-code RF remote
+
+PROJECT GOAL
+Build production-quality firmware and local toolchain setup for a sellable child board.
+
+==================================================
+1. HARDWARE FUNCTION
+==================================================
+
+The child board has these external functions:
+
+1. GND
+2. +5V
+3. Learn / Delay button input
+4. Manual Trigger input
+5. Relay logic output, active HIGH, approximately 5V logic
+6. SWIO programming
+7. Optional factory/test/reset input if useful
+
+The RF receiver DATA pin also connects to one MCU GPIO.
+
+The relay output drives only another board's logic DATA input.
+It does NOT directly drive a relay coil.
+
+Use a 1k series resistor on relay-output line in hardware.
+
+Use:
+- 100 nF decoupling capacitor near MCU VDD/GND
+- 10 uF capacitor on 5V rail
+
+Do not assume an external crystal.
+
+==================================================
+2. REQUIRED FUNCTIONAL BEHAVIOR
+==================================================
+
+A. RF REMOTE LEARNING
+
+Support EV1527 / EV1537 style 433 MHz remotes.
+
+The firmware shall:
+- Decode RF pulse timing using GPIO edge interrupt + hardware timer
+- Avoid blocking polling loops
+- Detect valid repeated RF frames
+- Reject noise / malformed frames
+- Learn and store remote identifiers in nonvolatile flash
+- Support multiple learned remotes
+- Prevent duplicate remote entries
+- Recover cleanly after power loss
+
+Learning operation:
+
+Short press Learn button:
+- Enter RF learn mode
+- Status indication may be implemented via optional debug/status output if available
+- Wait for a valid remote transmission
+- Require repeated matching frames for validation
+- Store remote code
+- Exit learn mode
+- Timeout automatically if no remote is received
+
+Long hold Learn button:
+- Enter relay delay configuration mode
+
+Very long hold:
+- Erase all learned remotes
+
+Choose practical timings and define them as constants.
+
+==================================================
+3. REMOTE TRIGGER BEHAVIOR
+==================================================
+
+Important requirement:
+
+The relay output must NOT trigger immediately when the remote button is first pressed.
+
+Remote behavior:
+- Valid RF frames arriving continuously means remote is being held
+- When valid frames stop for a configurable release timeout, consider remote released
+- Trigger relay output on remote RELEASE event
+
+So:
+
+Remote press/hold:
+    no relay trigger yet
+
+Remote released:
+    trigger relay output once
+
+Prevent multiple triggers during one held press.
+
+Unknown/unlearned remotes:
+    ignore
+
+==================================================
+4. MANUAL TRIGGER INPUT
+==================================================
+
+Manual Trigger input is connected externally to GND.
+
+Use internal pull-up or an external pull-up if required.
+
+Required behavior:
+
+Input idle:
+    HIGH
+
+Button/contact connected to GND:
+    LOW
+
+While LOW:
+    do NOT trigger relay
+
+When connection to GND is removed:
+    LOW -> HIGH transition
+
+Only then:
+    trigger relay once
+
+So the manual input behaves like the RF remote:
+action occurs on RELEASE.
+
+Add proper debounce and edge-state handling.
+
+==================================================
+5. RELAY OUTPUT
+==================================================
+
+Relay output:
+- Active HIGH
+- MCU is powered at 5V
+- Logic output to another board only
+
+Support configurable pulse duration.
+
+Examples:
+- 200 ms
+- 500 ms
+- 1 sec
+- 2 sec
+- 5 sec
+- 10 sec
+
+Implement delay/pulse setting using the same Learn/Delay button.
+
+Choose a simple user interaction suitable for a commercial device.
+
+Example approach:
+- Hold Learn button 4 sec -> enter delay setting mode
+- Each short press cycles through predefined relay pulse durations
+- After inactivity timeout, save and exit
+- Store selected delay in flash
+
+Make timings configurable in one config header.
+
+Relay handling must be non-blocking.
+Do NOT use long delay() style busy waits.
+
+==================================================
+6. FLASH / NONVOLATILE STORAGE
+==================================================
+
+Implement robust flash storage for:
+
+- Magic/version
+- Learned remote list
+- Relay pulse duration setting
+- Optional CRC/checksum
+
+Requirements:
+- Detect invalid/uninitialized flash
+- Restore defaults
+- Avoid unnecessary flash writes
+- Protect against duplicate remotes
+- Define maximum remote count based on available flash
+- Keep storage structure versioned
+
+Use a small, simple structure suitable for CH32V003 flash limits.
+
+==================================================
+7. RF DECODER DESIGN
+==================================================
+
+Do not hard-code only one exact pulse length.
+
+EV1527/EV1537 clones vary.
+
+Implement tolerant decoding:
+- Capture edge-to-edge timings
+- Determine sync pulse
+- Classify short/long pulse widths using ranges or ratio-based detection
+- Validate expected frame length
+- Accept only repeated identical frames
+- Use compile-time configurable timing thresholds
+- Include comments explaining how to adjust thresholds after measurement
+
+If EV1527 variants typically use 24 bits, support that cleanly.
+
+Where useful:
+- separate address/ID bits from button/data bits
+OR
+- store full received code if that is more robust for our use case
+
+Explain the choice briefly in README.
+
+==================================================
+8. MCU PIN ASSIGNMENT
+==================================================
+
+Before coding:
+- Verify the official CH32V003J4M6 SOP-8 pinout from WCH documentation
+- Do not invent pin numbers
+- Confirm which pin is PD1 / SWIO
+- Select legal GPIOs for:
+    RF DATA
+    Learn/Delay button
+    Manual Trigger
+    Relay Output
+    Optional status/test
+
+Create:
+
+docs/PINOUT.md
+
+with:
+- SOP-8 physical pin number
+- CH32 GPIO name
+- function
+- input/output mode
+- pull-up requirement
+- notes
+
+Keep SWIO available for programming.
+
+==================================================
+9. TOOLCHAIN / PROGRAMMER SETUP
+==================================================
+
+Create a dedicated project-local tools folder:
+
+tools/ch32/
+
+Do not install random files globally unless necessary.
+
+Set up a reproducible CH32V003 build/program environment.
+
+Preferred approach:
+- use official WCH toolchain and/or a well-established open-source CH32V003 GCC toolchain
+- use WCH-LinkE / CH32 programmer
+- support command-line build
+- support command-line flash if practical
+
+Before downloading anything:
+1. Identify OS/environment
+2. Verify architecture
+3. Check if required tools already exist
+4. Reuse installed tools when reliable
+5. Otherwise download into tools/ch32/
+
+Document exact versions.
+
+Create:
+- tools/ch32/README.md
+- scripts/setup_toolchain.*
+- scripts/build.*
+- scripts/flash.*
+- scripts/clean.*
+
+Do not scatter downloaded toolchain files throughout the repository.
+
+If official WCH utilities are GUI-only, also provide a practical CLI/open-source flashing method if reliable.
+
+Do not guess programmer pin mappings.
+Document:
+- VCC
+- GND
+- SWIO
+- programmer mode required for CH32V003
+
+==================================================
+10. PROJECT STRUCTURE
+==================================================
+
+Keep source files small and modular.
+
+Target:
+- Prefer files <= 200 lines where practical
+
+Suggested structure:
+
+firmware/
+  src/
+    main.c
+    rf_decoder.c
+    rf_decoder.h
+    buttons.c
+    buttons.h
+    relay.c
+    relay.h
+    storage.c
+    storage.h
+    system_time.c
+    system_time.h
+
+  include/
+    config.h
+    board.h
+
+  tests/
+    test_rf_decoder.*
+    test_button_state.*
+    test_storage_logic.*
+
+docs/
+  PINOUT.md
+  FLASHING.md
+  RF_PROTOCOL.md
+  USER_OPERATION.md
+  HARDWARE_NOTES.md
+
+scripts/
+  setup_toolchain.*
+  build.*
+  flash.*
+  clean.*
+
+tools/
+  ch32/
+
+README.md
+
+==================================================
+11. FIRMWARE ARCHITECTURE
+==================================================
+
+Use a simple cooperative/event-driven architecture.
+
+Do NOT use an RTOS.
+
+Recommended concepts:
+- 1 ms system tick or equivalent
+- edge interrupt for RF
+- timestamp capture
+- state machine for RF frame decoder
+- state machine for Learn button
+- state machine for Manual Trigger button
+- non-blocking relay pulse timer
+- flash write only when configuration changes
+
+Main loop should remain lightweight.
+
+Example:
+
+while (1) {
+    buttons_task();
+    rf_task();
+    relay_task();
+    storage_task_if_needed();
+}
+
+Interrupt handlers should be short:
+- capture timestamp/state
+- store event
+- exit
+
+Avoid printf-heavy debugging in production.
+
+==================================================
+12. RELIABILITY REQUIREMENTS
+==================================================
+
+Professional firmware requirements:
+
+- watchdog if supported and appropriate
+- brownout/reset-safe initialization
+- sane GPIO state immediately after reset
+- relay output must default LOW during startup
+- no accidental relay pulse on boot
+- RF noise must not trigger relay
+- switch bounce must not trigger multiple events
+- flash corruption should fall back safely
+- unknown RF frames ignored
+- release event only fires once
+- wraparound-safe timer math
+- compile warnings enabled
+- treat warnings seriously
+
+==================================================
+13. DEBUG / TEST MODE
+==================================================
+
+Provide optional compile-time debug mode.
+
+Debug mode may:
+- report decoded RF values over a temporary debug output if feasible
+- expose timing measurements
+- report state transitions
+
+Production build:
+- debug disabled
+- minimal flash/RAM usage
+
+If UART pins interfere with product functions, do not reserve permanent UART pins.
+Prefer debug via compile-time alternate pin or debugger.
+
+==================================================
+14. HOST-SIDE UNIT TESTS
+==================================================
+
+Where practical, keep pure logic independent from MCU registers.
+
+Create host-side tests for:
+- EV1527 frame decoding logic
+- repeated-frame validation
+- manual trigger LOW -> HIGH behavior
+- remote release detection
+- relay pulse timing state machine
+- learn button short/long/very-long press classification
+- duplicate remote handling
+- flash data validation / CRC logic
+
+Do not try to emulate every MCU peripheral.
+
+==================================================
+15. TOKEN-EFFICIENT WORKING STYLE
+==================================================
+
+Very important:
+
+Work efficiently and avoid wasting tokens.
+
+Do not:
+- repeatedly explain completed work
+- paste entire files unless necessary
+- regenerate unchanged files
+- produce long tutorials during implementation
+- ask questions that can be resolved from datasheets/source code
+
+Instead:
+
+1. Inspect current repository
+2. Make a short implementation plan
+3. Work file-by-file
+4. Show only concise progress summaries
+5. Use diffs when modifying existing files
+6. Keep comments useful but not verbose
+7. Verify after every logical stage
+8. If something fails, diagnose from actual compiler/programmer output
+9. Do not claim hardware programming succeeded unless the programmer confirms it
+
+At each major stage output only:
+
+DONE:
+- concise list
+
+NEXT:
+- concise list
+
+BLOCKER:
+- only when genuinely blocked
+
+==================================================
+16. IMPLEMENTATION ORDER
+==================================================
+
+Follow this order:
+
+Phase 1
+- Inspect environment
+- Confirm exact CH32V003J4M6 pinout
+- Create project structure
+- Set up toolchain in tools/ch32/
+
+Phase 2
+- Build minimal firmware
+- Blink/test a safe output if possible
+- Confirm build works
+
+Phase 3
+- Implement timer/system time
+- Implement buttons
+- Implement relay state machine
+
+Phase 4
+- Implement RF edge capture
+- Implement EV1527/EV1537 decoder
+- Add repeated-frame validation
+
+Phase 5
+- Implement learn mode
+- Implement remote release trigger
+- Implement storage
+
+Phase 6
+- Add delay configuration
+- Add erase-all
+- Add robustness/watchdog
+
+Phase 7
+- Unit tests
+- Build release binary
+- Generate flashing instructions
+
+==================================================
+17. FINAL DELIVERABLES
+==================================================
+
+At the end provide:
+
+1. Compiling firmware source
+2. Release .bin/.hex/.elf as appropriate
+3. Toolchain under tools/ch32/
+4. setup/build/flash scripts
+5. PINOUT.md
+6. FLASHING.md
+7. USER_OPERATION.md
+8. RF_PROTOCOL.md
+9. hardware notes
+10. unit tests
+11. concise BOM-related recommendations if firmware affects hardware
+12. exact command to build
+13. exact command to flash using the received CH32 programmer
+
+Also report:
+
+- Flash usage
+- RAM usage
+- Maximum learned remotes
+- Default relay pulse duration
+- RF release timeout
+- Firmware version
+
+==================================================
+18. IMPORTANT HARDWARE CAUTIONS
+==================================================
+
+Do not assume the generic WCH-Link header pin names without verification.
+
+The programmer received appears to be a WCH-LinkE type device with pins labelled such as:
+RX
+TX
+TDO
+TDI
+RST
+and other power/debug pins.
+
+Before giving a wiring instruction:
+- verify from WCH-LinkE documentation which header pin is used as SWIO for CH32V003
+- verify GND
+- verify target VCC/reference
+- do not guess
+
+CH32V003 board itself will normally run at 5V in this project.
+
+If programmer target-power behavior is uncertain:
+- recommend powering target from its own regulated 5V
+- share GND
+- connect only SWIO as required
+- but only after verifying WCH documentation
+
+==================================================
+19. DEFINITION OF DONE
+==================================================
+
+The task is complete only when:
+
+- project builds without errors
+- no unresolved compiler warnings of significance
+- firmware binary is generated
+- unit tests pass
+- flashing command is documented
+- programmer wiring is documented from verified references
+- firmware behavior matches the specified release-trigger logic
+- no external crystal is required
+- code is modular and maintainable
+- repository is ready for actual CH32V003 hardware testing
+
+Start now with Phase 1.
+Do not write all firmware in one huge file.
+Do not skip datasheet verification.

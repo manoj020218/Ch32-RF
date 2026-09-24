@@ -1,0 +1,7 @@
+.pio/
+build/
+tools/ch32/python/
+tools/ch32/platformio-core/
+tools/ch32/downloads/
+*.user
+*.bak
