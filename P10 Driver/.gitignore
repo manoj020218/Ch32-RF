@@ -1,0 +1,18 @@
+# toolchain and libraries (download again: see PROJECT_MASTER.md)
+tools/xpack-*/
+tools/ch32fun/
+ch32fun/
+# build output (keep only the flashed p10driver.bin)
+*.elf
+*.hex
+*.lst
+*.map
+*_ext.bin
+firmware/blink/*.bin
+firmware/p10test/*.bin
+nul
+log.txt
+# vendor datasheets
+docs/*.pdf
+__pycache__/
+tools/*.exe

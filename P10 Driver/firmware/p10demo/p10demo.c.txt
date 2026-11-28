@@ -1,0 +1,88 @@
+// CH32V006F8P6 P10 driver - display core demo (milestones 3, 5, 6, 7 of PROJECT_MASTER.md).
+// Cycle (about 45 s), each step printed on the SWIO log (./build.sh log):
+//   1 "P10" / "READY" in small text
+//   2 brightness fade full -> off -> full on a fully lit tile (no flicker at low levels?)
+//   3 token numbers 001..012 in the 10x14 font, one per second
+//   4 scrolling message, 30 px/s
+//   5 frame-rate / interrupt-time report
+// The link, RTC and button come in later milestones; the C0 LED blinks once a second as a
+// "firmware is running" sign.
+#include "ch32fun.h"
+#include <stdio.h>
+#include "p10.h"
+#include "font.h"
+
+#define P_LED PC0
+
+static uint32_t led_next;
+static void led_tick(void)
+{
+	if ((int32_t)(p10_millis() - led_next) >= 0) {
+		led_next += 500;
+		funDigitalWrite(P_LED, !funDigitalRead(P_LED));
+	}
+}
+
+static void wait(uint32_t n)
+{
+	uint32_t t = p10_millis();
+	while (p10_millis() - t < n) led_tick();
+}
+
+static void scroll(const char *msg, int y, int px_per_s)
+{
+	int w = font_width(msg, 1);
+	int step_ms = 1000 / px_per_s;
+	for (int x = P10_W; x > -w; x--) {
+		p10_clear();
+		font_text(x, y, msg, 1);
+		p10_show();
+		wait(step_ms);
+	}
+}
+
+int main(void)
+{
+	SystemInit();
+	funGpioInitAll();
+	funPinMode(P_LED, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
+	p10_init();
+	printf("P10 driver demo, %d tile(s), %dx%d\n", P10_TILES_W, P10_W, P10_H);
+
+	for (int round = 1;; round++) {
+		printf("--- round %d ---\n", round);
+
+		printf("STEP 1 text P10 / READY\n");
+		p10_brightness(255);
+		p10_clear();
+		font_center(0, "P10", 1);
+		font_center(9, "READY", 1);
+		p10_show();
+		wait(3000);
+
+		printf("STEP 2 brightness fade\n");
+		p10_fill();
+		p10_show();
+		for (int b = 255; b >= 0; b -= 3) { p10_brightness(b); wait(25); }
+		wait(500);
+		for (int b = 0; b <= 255; b += 3) { p10_brightness(b); wait(25); }
+		p10_brightness(255);
+		wait(500);
+
+		printf("STEP 3 tokens 001..012\n");
+		for (int n = 1; n <= 12; n++) {
+			char s[4] = { '0' + n / 100, '0' + (n / 10) % 10, '0' + n % 10, 0 };
+			p10_clear();
+			font_center(1, s, 2);
+			p10_show();
+			wait(1000);
+		}
+
+		printf("STEP 4 scroll\n");
+		scroll("TOKEN A045 PLEASE GO TO COUNTER 3", 4, 30);
+
+		printf("STEP 5 frames %lu in %lu ms, longest refresh interrupt %lu us\n",
+		       (unsigned long)p10_frames(), (unsigned long)p10_millis(),
+		       (unsigned long)p10_isr_max_us());
+	}
+}
