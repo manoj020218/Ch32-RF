@@ -21,7 +21,7 @@ uint8_t p10_tiles = 1;
 //    half-cleared image while scrolling.
 static uint8_t pool[P10_MAX_TILES * 64];
 static uint8_t *volatile fb;            // copy being shown (read by the DMA)
-static uint8_t *draw;                   // copy being drawn (== fb with one copy)
+static uint8_t *volatile draw;          // copy being drawn (== fb with one copy); volatile: the ISR swaps it
 static volatile uint8_t swap_req;
 static volatile uint32_t ms, frames, isr_max;
 static uint16_t oe_ccr = PERIOD_US;

@@ -519,3 +519,20 @@ if the RS485 module runs at 5 V), direction GPIO1.
 When stuck: write what you tried and what you saw (photo of the panel, log
 output, scope shot) in section 10 and hand it back — the next person (or
 Claude) continues from there.
+
+## 2026-11-29 — bootloader + firmware 0.6.0 (updates through the C3)
+
+- **Flash map:** 0x0000 bootloader (4 KB, `firmware/bootloader`) · 0x1000 panel app (`p10driver`, linked by
+  `app.ld`) · 0xF600 "app OK" record (`JBL1`, size, CRC-32) · 0xF700 settings (untouched by updates).
+- **One-time programmer flash:** `python tools/make_full_image.py` then
+  `tools/ch32fun/minichlink/minichlink.exe -w firmware/p10driver-full.bin flash -b` (read back with `-r` to verify).
+- **After that, no programmer:** the C3 Lite firmware carries the panel app (`src/panel_fw.h`, made by
+  `firmware/tools/ch32/pack_panel_fw.py`) and installs it through the bootloader: automatically when the board is
+  older or has no app, or from the web page (Settings › About › Update panel board). 9.8 KB in 7.7 s on the bench.
+- **Bootloader protocol** (same frame + CRC as the app): 0x2F HELLO, 0x30 ERASE, 0x31 WRITE (256 B page),
+  0x32 DONE (size + CRC-32), 0x33 RUN; PING answers status 4 while in the bootloader. Listens 1.5 s after power-up,
+  300 ms after a software reset; stays when there is no OK app. The C3 probes it first thing at start-up and
+  reinstalls when the app is missing or did not answer during the last run, so a board can always be recovered.
+- **Bugs fixed:** 0.5.1 scroll trails with two frame copies (`draw` pointer now `volatile`, the ISR swaps it);
+  bootloader v1 jumped to 0x08001000 instead of the linked 0x1000 (app crashed, panel dark) - v2 fixed.
+- **0.5.2:** scroll speeds 1..5 = 6/10/15/22/30 px/s (half of before); default 3 (owner: keep normal).

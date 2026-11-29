@@ -16,3 +16,4 @@ log.txt
 docs/*.pdf
 __pycache__/
 tools/*.exe
+firmware/*-full.bin

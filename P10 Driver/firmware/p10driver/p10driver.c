@@ -16,8 +16,8 @@
 #include "settings.h"
 
 #define FW_MAJOR 0
-#define FW_MINOR 5
-#define FW_PATCH 0
+#define FW_MINOR 6
+#define FW_PATCH 0   // 0.6.0: runs after the bootloader (app at 0x1000); 0.5.1 scroll fix, 0.5.2 slower speeds
 #define P_LED PC0
 #define P_BTN PD0          // to GND when pressed
 
@@ -62,7 +62,7 @@ static uint16_t stack_free(void)
 	return q - _ebss;
 }
 
-static const int speed_px_s[5] = { 10, 20, 30, 45, 60 };
+static const int speed_px_s[5] = { 6, 10, 15, 22, 30 };   // 0.5.2: half the old speeds (owner: too fast on 1 tile)
 
 static void later(uint32_t ms)         // schedule the next step (never 0)
 {
