@@ -29,6 +29,7 @@ PLACE = {   # owner's single-layer drawing (Images/hand drawn.jpg): C3 top, CH32
     "J3": (STD / "Connector_PinHeader_2.54mm.pretty", "PinHeader_1x02_P2.54mm_Vertical", 8 * G, 12 * G, 0),
     "J4": (STD / "Connector_PinHeader_2.54mm.pretty", "PinHeader_1x02_P2.54mm_Vertical", 24 * G, 0 * G, 90),
     "J2": (STD / "Connector_PinHeader_2.54mm.pretty", "PinHeader_1x02_P2.54mm_Vertical", 28 * G, 23 * G, 0),
+    "J5": (STD / "Connector_PinHeader_2.54mm.pretty", "PinHeader_1x02_P2.54mm_Vertical", 27 * G, 4 * G, 0),   # SWIO + GND
     "F1": (HERE / "Jenix_Modules.pretty", "PTC_Radial_P5.08mm", 28 * G, 14 * G, 90),
     "D1": (STD / "Diode_SMD.pretty", "D_SMA_Handsoldering", 28 * G, 19 * G, 90),
 }
@@ -42,7 +43,7 @@ if os.environ.get("BOARD_JSON"):
 else:
     BOARD_OVERRIDE = None
 VALUES = {"U1": "CH32V006 module", "J1": "HUB12 to P10", "U2": "ESP32-C3 SuperMini", "U3": "MAX98357A",
-          "R1": "2k", "R2": "3.3k", "J2": "DC 5V IN", "J3": "RESET BTN", "J4": "SPK / RCA", "F1": "PTC", "D1": "SS34"}
+          "R1": "2k", "R2": "3.3k", "J2": "DC 5V IN", "J3": "RESET BTN", "J4": "SPK / RCA", "F1": "PTC", "D1": "SS34", "J5": "PROG SWIO/GND"}
 BOARD = (-0.5 * G, -1.5 * G, 30 * G, 28 * G)       # x0, y0, x1, y1 (mm)
 
 

@@ -15,8 +15,8 @@ Check the scale before etching: the board outline must measure **77.6 mm x 75.0 
 ## Wire links (top side, insulated wire)
 | Link | Net | From | To |
 |---|---|---|---|
-| **W1** | C3_RX | R2 pin 1 (divider middle) | ESP32-C3 **IO20** (U2 pin 2) |
-| **W2** | GND | HUB12 **pin 7** | HUB12 **pin 11** (both GND on the same connector) |
+| **W1** | P10_R | CH32 **C6** (U1 pin 5) | HUB12 **pin 12** |
+| **W2** | VIN_RAW | DC in **J2 pin 1** | PTC **F1 pin 1** - input power, use thick wire (>= 0.5 mm2) |
 
 HUB12 (J1) sits at **0 deg** (OE side turned, owner's fix): OE, A, B, CLK, LAT, R all run straight on the
 bottom copper from the CH32 C2..C7 row.
@@ -31,6 +31,7 @@ bottom copper from the CH32 C2..C7 row.
 | J2 | DC 5 V in (2 pin) | -> F1 PTC (5.08 mm) -> D1 SS34 (bottom, SMA) -> +5 V. |
 | J3 | Reset button (2 pin) | To C3 IO3 + GND; hold 30 s = factory reset. |
 | J4 | Speaker / RCA out (2 pin) | 2 wires to the RCA jack. |
+| J5 | PROG (2 pin): SWIO, GND | Flash the CH32 on the board: WCH-LinkE SWDIO -> pin 1, GND -> pin 2 (board on its own 5 V). |
 | R1, R2 | 2k, 3.3k (1/4 W) | RX divider CH32 TX (5 V) -> C3 RX. |
 
 Remake everything: `kicad/make_jenix_lib.py`, `make_schematic.py`, `make_pcb.py`, then route `LiteBox_1side.dsn`

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "D:\\IOT Device\\Ch32 RF PCB\\P10 Driver\\kicad\\LiteBox\\LiteBox.kicad_sch")
-		(date "2026-11-29T15:59:37")
+		(date "2026-11-30T15:56:57")
 		(tool "Eeschema 10.0.4")
 		(sheet
 			(number "1")
@@ -12,7 +12,7 @@
 				(title "Jenix Token Display Lite (JTD-L1)")
 				(company "Jenix")
 				(rev "1")
-				(date "2026-11-29")
+				(date "2026-11-30")
 				(source "LiteBox.kicad_sch")
 				(comment
 					(number "1")
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f79d5ca2-a8c3-4f3c-a624-f3d75642ee80")
+			(tstamps "f0989c34-35c5-4791-8283-9d1b6ee8ba1f")
 			(units
 				(unit
 					(name "A")
@@ -147,7 +147,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d76879c6-d6e4-492e-8a49-96617c7a87b2")
+			(tstamps "6f83e48f-e68b-4977-8175-8de34bbdf3bd")
 			(units
 				(unit
 					(name "A")
@@ -193,7 +193,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e2f59292-7bdd-45e5-8a7d-f22bcedb6c25")
+			(tstamps "41d83705-65ab-4c79-a029-dbb6ae669890")
 			(units
 				(unit
 					(name "A")
@@ -289,7 +289,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ce170443-29b0-43c7-a964-e32873e8766f")
+			(tstamps "7596d25c-781a-4780-b45f-1546a3fedad4")
 			(units
 				(unit
 					(name "A")
@@ -343,7 +343,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "30351de9-9371-4dfb-8230-9295c1c54ec8")
+			(tstamps "3f4a98d5-ecc0-491e-b151-e9f749257e76")
 			(units
 				(unit
 					(name "A")
@@ -397,7 +397,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1bcdfa82-25be-4405-b190-dddbe0d8cb54")
+			(tstamps "c8e395b8-8cec-4541-b211-ec40a62d45fc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "PROG SWIO/GND")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3058a1aa-27ea-4580-878c-adbec824e8ed")
 			(units
 				(unit
 					(name "A")
@@ -451,7 +505,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ac285d75-d58b-46fe-862c-216d569df417")
+			(tstamps "0976cb72-2680-4142-ab10-12a0d60a934e")
 			(units
 				(unit
 					(name "A")
@@ -505,7 +559,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "725d99a4-b9a7-4473-8efc-ada4681c6da3")
+			(tstamps "11fa976f-1800-43c7-8806-9b7310dcb502")
 			(units
 				(unit
 					(name "A")
@@ -551,7 +605,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "86ac0af4-3dc2-40c8-abf9-bdf13801488e")
+			(tstamps "8a3d57eb-5068-4256-9e16-29baad56f01c")
 			(units
 				(unit
 					(name "A")
@@ -651,7 +705,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "14074b95-6d33-4acb-af7a-339e156977cc")
+			(tstamps "cb3ba353-6a6c-4364-967e-d7c52a2e9d25")
 			(units
 				(unit
 					(name "A")
@@ -739,7 +793,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "aa32da3c-243a-4f3b-a319-af6d75205231")
+			(tstamps "22860318-4494-4300-937c-da6384a58c77")
 			(units
 				(unit
 					(name "A")
@@ -1609,6 +1663,23 @@
 		)
 		(net
 			(code "17")
+			(name "/SWIO")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "D1_SWIO_3")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "18")
 			(name "/VIN_F")
 			(class "Default")
 			(node
@@ -1624,7 +1695,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "19")
 			(name "/VIN_RAW")
 			(class "Default")
 			(node
@@ -1640,7 +1711,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "GND")
 			(class "Default")
 			(node
@@ -1698,6 +1769,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R2")
 				(pin "2")
 				(pintype "passive")
@@ -1722,7 +1799,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "unconnected-(J1-C-Pad6)")
 			(class "Default")
 			(node
@@ -1733,7 +1810,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
 			(name "unconnected-(J1-D-Pad16)")
 			(class "Default")
 			(node
@@ -1744,7 +1821,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "23")
 			(name "unconnected-(J1-G-Pad14)")
 			(class "Default")
 			(node
@@ -1755,7 +1832,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "24")
 			(name "unconnected-(U1-A1_SCL-Pad17)")
 			(class "Default")
 			(node
@@ -1766,7 +1843,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "25")
 			(name "unconnected-(U1-A2_SDA-Pad18)")
 			(class "Default")
 			(node
@@ -1777,7 +1854,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "26")
 			(name "unconnected-(U1-C0_LED-Pad20)")
 			(class "Default")
 			(node
@@ -1788,7 +1865,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "27")
 			(name "unconnected-(U1-C1-Pad10)")
 			(class "Default")
 			(node
@@ -1799,24 +1876,13 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "28")
 			(name "unconnected-(U1-D0_BTN-Pad19)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "19")
 				(pinfunction "D0_BTN_19")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "28")
-			(name "unconnected-(U1-D1_SWIO-Pad3)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "3")
-				(pinfunction "D1_SWIO_3")
 				(pintype "bidirectional+no_connect")
 			)
 		)

@@ -163,7 +163,7 @@ text("ESP32-C3 SuperMini (Wi-Fi, BLE, web page, voice)", 24 * G, 23 * G, 1.5)
 # ---------------- CH32V006 module (P10 driver) ----------------
 u1 = place("Jenix_Modules:CH32V006F8P6_Module_etstore", "U1", "CH32V006F8P6 module", 92 * G, 34 * G,
            FP + "CH32V006F8P6_Module_etstore")
-connect(u1, {"1": "+5V", "2": "GND", "4": "P10_LAT", "5": "P10_R", "6": "P10_CLK", "7": "P10_B",
+connect(u1, {"1": "+5V", "2": "GND", "3": "SWIO", "4": "P10_LAT", "5": "P10_R", "6": "P10_CLK", "7": "P10_B",
              "8": "P10_A", "9": "P10_OE", "14": "CH32_TX", "15": "CH32_RX"})
 text("CH32V006 P10 driver (fw 0.6.0 + bootloader, updates through the C3)", 82 * G, 21 * G, 1.5)
 text("Module prog header VCC/GND/D1 sits in the VCC column (holes C1/D1/E1) - same nets as pins 1/2/3", 82 * G, 52 * G)
@@ -223,6 +223,10 @@ j3 = place("Connector_Generic:Conn_01x02", "J3", "RESET BUTTON", 92 * G, 80 * G,
 label(j3["1"], "RESET_BTN")
 power(j3["2"], "GND")
 text("Push button to GND (C3 pull-up). Hold 30 s = factory reset (panel counts down).", 84 * G, 86 * G)
+j5 = place("Connector_Generic:Conn_01x02", "J5", "PROG SWIO/GND", 120 * G, 66 * G, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+label(j5["1"], "SWIO")
+power(j5["2"], "GND")
+text("J5: WCH-LinkE SWDIO -> pin 1, GND -> pin 2 (board powered by its own 5 V) - flash the CH32 in place", 112 * G, 72 * G)
 
 # ---------------- write ----------------
 lib_symbols = ""

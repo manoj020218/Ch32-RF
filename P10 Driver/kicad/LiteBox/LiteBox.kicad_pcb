@@ -1159,7 +1159,7 @@
 		(property "Reference" "J1"
 			(at 8.89 7.095 0)
 			(layer "F.SilkS")
-			(uuid "81bcfe58-0d11-4aea-a90a-e5efe38edaaf")
+			(uuid "e88acacf-0d7d-493c-a5be-79b422792d5a")
 			(effects
 				(font
 					(size 1 1)
@@ -1170,7 +1170,7 @@
 		(property "Value" "HUB12 to P10"
 			(at 8.89 8.495 0)
 			(layer "F.Fab")
-			(uuid "e6fd320d-af75-4e42-9d19-5bce7d502c4c")
+			(uuid "d12a9cde-14b3-4ffb-947e-631dfab8e842")
 			(effects
 				(font
 					(size 1 1)
@@ -1182,7 +1182,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5e578a5b-1340-40b5-a92b-04eeae6817e2")
+			(uuid "73383fcf-179d-4183-ac1f-8557874f4e2d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1193,7 +1193,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "251366d1-5202-48e5-9604-3319dfb7171b")
+			(uuid "6fcca947-f93c-4824-a0f8-2d6479475a2d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3350,16 +3350,6 @@
 		)
 	)
 	(gr_line
-		(start 60.32 42.54)
-		(end 55.24 50.16)
-		(stroke
-			(width 0.3)
-			(type default)
-		)
-		(layer "F.SilkS")
-		(uuid "4f7ce56f-29e6-42fc-89c8-30dbdf370f38")
-	)
-	(gr_line
 		(start 90.8 98.42)
 		(end 95.88 98.42)
 		(stroke
@@ -3438,6 +3428,14 @@
 				(size 1.2 1.2)
 			)
 		)
+	)
+	(segment
+		(start 60.32 42.54)
+		(end 55.24 50.16)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "C3_RX")
+		(uuid "12aa0e44-d599-4114-b45e-306e1aa5d889")
 	)
 	(segment
 		(start 60.32 42.54)
