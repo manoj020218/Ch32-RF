@@ -17,3 +17,20 @@ docs/*.pdf
 __pycache__/
 tools/*.exe
 firmware/*-full.bin
+
+# KiCad: generated / scratch (rebuild with kicad/*.py)
+kicad/LiteBox/s_*
+kicad/**/*.dsn
+kicad/**/*.ses
+kicad/**/*.log
+kicad/**/*.rpt
+kicad/**/*.kicad_prl
+kicad/**/*.lck
+kicad/**/~*
+kicad/**/*-backups/
+kicad/**/fp-info-cache
+kicad/LiteBox/search.json
+kicad/LiteBox/place.svg
+# Freerouting autorouter (64 MB): download v2.1.0 from github.com/freerouting/freerouting
+tools/freerouting/
+kicad/**/.history/
