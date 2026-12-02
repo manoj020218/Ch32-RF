@@ -146,20 +146,23 @@ def hub12_footprint():
     for i, label in enumerate(HUB12):
         num = i + 1
         col, row = i // 2, i % 2          # odd pins row 0, even pins row 1 (IDC numbering)
-        x, y = col * P, row * P
+        # Matches the real top view (Images/HUb12 TOP View.png): looking from the top with the two
+        # rows horizontal and A (2) below OE (1), the GND pins 3, 5 ... run to the LEFT of OE.
+        # Fixed 2026-12-02 - it was a mirror image before.
+        x, y = -col * P, row * P
         out += pad(num, x, y, num == 1)
         out += fp_text("user", label, x, y + (-1.6 if row == 0 else 1.6), "F.Fab", 0.5)
     L, W = 30.48, 8.85                 # standard 2x8 box header body
-    x0, y0 = 7 * P / 2 - L / 2, P / 2 - W / 2
+    x0, y0 = -7 * P / 2 - L / 2, P / 2 - W / 2
     out += rect(x0, y0, x0 + L, y0 + W, "F.Fab", 0.1)
     out += rect(x0 - 0.12, y0 - 0.12, x0 + L + 0.12, y0 + W + 0.12, "F.SilkS")
     out += rect(x0 - 0.5, y0 - 0.5, x0 + L + 0.5, y0 + W + 0.5, "F.CrtYd", 0.05)
-    kx = 7 * P / 2                     # key notch on the OE side (odd pins row) - owner 2026-11-30
+    kx = -7 * P / 2                    # key notch on the OE side (odd pins row) - owner 2026-11-30
     out += line(kx - 2.25, y0 - 0.12, kx - 2.25, y0 + 1.0, "F.SilkS")
     out += line(kx - 2.25, y0 + 1.0, kx + 2.25, y0 + 1.0, "F.SilkS")
     out += line(kx + 2.25, y0 + 1.0, kx + 2.25, y0 - 0.12, "F.SilkS")
-    out += fp_text("user", "OE", -1.9, -2.3, "F.SilkS", 0.8)
-    out += line(-1.8, -1.0, -1.8, 1.0, "F.SilkS", 0.2)
+    out += fp_text("user", "OE", 1.9, -2.3, "F.SilkS", 0.8)
+    out += line(1.8, -1.0, 1.8, 1.0, "F.SilkS", 0.2)
     out += fp_text("reference", "REF**", kx, y0 + W + 1.4, "F.SilkS")
     out += fp_text("value", name, kx, y0 + W + 2.8, "F.Fab")
     return name, out + ")\n"
@@ -173,6 +176,8 @@ def sym_pin(name, num, x, y, angle, etype="passive", length=2.54):
 
 
 def etype_of(name):
+    if name == "GAIN":                 # strap pin: may be tied to GND (rev 2) or left open
+        return "passive"
     if name in ("GND",):
         return "power_in"
     if name in ("VCC", "VIN", "5V", "3V3"):

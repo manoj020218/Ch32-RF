@@ -12,10 +12,11 @@ from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "LiteBox"
+import os
+OUT = HERE / os.environ.get("LITEBOX_DIR", "LiteBox")   # rev 2 (DS1302 RTC): LITEBOX_DIR=LiteBox_rev2
 STOCK = Path(r"C:/Program Files/KiCad/10.0/share/kicad/symbols")
 ROOT_UUID = "6a1c3e0b-8f1d-4f8e-9c55-0d3b1e2a7c10"
-PROJECT = "LiteBox"
+PROJECT = OUT.name          # files: LiteBox/LiteBox.*, LiteBox_rev2/LiteBox_rev2.*
 G = 2.54
 
 
@@ -50,7 +51,7 @@ jenix = (HERE / "Jenix_Modules.kicad_sym").read_text(encoding="utf-8")
 LIBS = {}
 for n in ["CH32V006F8P6_Module_etstore", "ESP32-C3_SuperMini", "MAX98357A_Breakout", "P10_HUB12"]:
     LIBS[f"Jenix_Modules:{n}"] = block(jenix, n)
-for lib, n in [("Device", "R"), ("Device", "Polyfuse"), ("Device", "D_Schottky"), ("Connector_Generic", "Conn_01x02"),
+for lib, n in [("Device", "R"), ("Device", "Polyfuse"), ("Device", "D_Schottky"), ("Connector_Generic", "Conn_01x02"), ("Connector_Generic", "Conn_01x05"),
                ("power", "+5V"), ("power", "GND"), ("power", "PWR_FLAG")]:
     LIBS[f"{lib}:{n}"] = block((STOCK / f"{lib}.kicad_sym").read_text(encoding="utf-8"), n)
 PINS = {k: pins_of(v) for k, v in LIBS.items()}
@@ -154,6 +155,8 @@ def connect(pins, mapping):
 
 
 FP = "Jenix_Modules:"
+RTC = OUT.name != "LiteBox"          # rev 2 adds the DS1302 header
+CE_PAD = {"C1": "10", "D2": "11"}[os.environ.get("RTC_CE", "C1")]   # DS1302 CE/RST: C1 (PC1) by default
 # ---------------- ESP32-C3 SuperMini (the box's brain) ----------------
 u2 = place("Jenix_Modules:ESP32-C3_SuperMini", "U2", "ESP32-C3 SuperMini", 33 * G, 34 * G, FP + "ESP32-C3_SuperMini")
 connect(u2, {"1": "CH32_RX", "2": "C3_RX", "6": "I2S_DIN", "7": "I2S_LRC", "8": "I2S_BCLK",
@@ -164,7 +167,8 @@ text("ESP32-C3 SuperMini (Wi-Fi, BLE, web page, voice)", 24 * G, 23 * G, 1.5)
 u1 = place("Jenix_Modules:CH32V006F8P6_Module_etstore", "U1", "CH32V006F8P6 module", 92 * G, 34 * G,
            FP + "CH32V006F8P6_Module_etstore")
 connect(u1, {"1": "+5V", "2": "GND", "3": "SWIO", "4": "P10_LAT", "5": "P10_R", "6": "P10_CLK", "7": "P10_B",
-             "8": "P10_A", "9": "P10_OE", "14": "CH32_TX", "15": "CH32_RX"})
+             "8": "P10_A", "9": "P10_OE", "14": "CH32_TX", "15": "CH32_RX",
+             **({CE_PAD: "RTC_CE", "17": "RTC_CLK", "18": "RTC_DAT"} if RTC else {})})
 text("CH32V006 P10 driver (fw 0.6.0 + bootloader, updates through the C3)", 82 * G, 21 * G, 1.5)
 text("Module prog header VCC/GND/D1 sits in the VCC column (holes C1/D1/E1) - same nets as pins 1/2/3", 82 * G, 52 * G)
 
@@ -184,12 +188,12 @@ text("R1/R2: 5 V TX of the CH32 -> 3.1 V for the C3 RX", 55 * G, 37 * G)
 
 # ---------------- MAX98357A amplifier ----------------
 u3 = place("Jenix_Modules:MAX98357A_Breakout", "U3", "MAX98357A", 33 * G, 66 * G, FP + "MAX98357A_Breakout")
-connect(u3, {"1": "I2S_LRC", "2": "I2S_BCLK", "3": "I2S_DIN", "6": "GND", "7": "+5V", "8": "SPK-", "9": "SPK+"})
+connect(u3, {"1": "I2S_LRC", "2": "I2S_BCLK", "3": "I2S_DIN", "4": "GND" if RTC else None, "6": "GND", "7": "+5V", "8": "SPK-", "9": "SPK+"})
 text("Speaker out (module terminal, 15.4 mm from the pin row) -> J4 -> 2 wires to the RCA", 24 * G, 76 * G)
 j4 = place("Connector_Generic:Conn_01x02", "J4", "SPEAKER / RCA OUT", 58 * G, 66 * G, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 label(j4["1"], "SPK+")
 label(j4["2"], "SPK-")
-text("GAIN open = 9 dB, SD open = on", 24 * G, 78 * G)
+text("GAIN to GND = 12 dB, SD open = on" if RTC else "GAIN open = 9 dB, SD open = on", 24 * G, 78 * G)
 
 # ---------------- HUB12 to the first P10 tile ----------------
 j1 = place("Jenix_Modules:P10_HUB12", "J1", "P10 HUB12 (to tile 1)", 132 * G, 34 * G, FP + "P10_HUB12_IDC_2x08_P2.54mm_Vertical")
@@ -228,6 +232,14 @@ label(j5["1"], "SWIO")
 power(j5["2"], "GND")
 text("J5: WCH-LinkE SWDIO -> pin 1, GND -> pin 2 (board powered by its own 5 V) - flash the CH32 in place", 112 * G, 72 * G)
 
+# ---------------- DS1302 RTC module (rev 2) ----------------
+if RTC:
+    j6 = place("Connector_Generic:Conn_01x05", "J6", "RTC DS1302 module", 120 * G, 84 * G,
+               "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical")
+    connect(j6, {"1": "+5V", "2": "GND", "3": "RTC_CLK", "4": "RTC_DAT", "5": "RTC_CE"})
+    text("J6: DS1302 module (23 x 43 mm, lies flat on the board) VCC GND CLK DAT RST", 112 * G, 94 * G)
+    text("CH32 software 3-wire: CLK = A1 (PA1), DAT = A2 (PA2), RST/CE = C1 (PC1)", 112 * G, 96 * G)
+
 # ---------------- write ----------------
 lib_symbols = ""
 for name, blk in LIBS.items():
@@ -236,7 +248,7 @@ for name, blk in LIBS.items():
 
 sch = (f'(kicad_sch (version 20231120) (generator "eeschema") (generator_version "8.0")\n'
        f'  (uuid "{ROOT_UUID}")\n  (paper "A3")\n'
-       f'  (title_block (title "Jenix Token Display Lite (JTD-L1)") (date "{date.today()}") (rev "1")\n'
+       f'  (title_block (title "Jenix Token Display Lite (JTD-L1)") (date "{date.today()}") (rev "{2 if RTC else 1}")\n'
        f'    (company "Jenix") (comment 1 "ESP32-C3 SuperMini + CH32V006 P10 driver + MAX98357A")\n'
        f'    (comment 2 "Generated by kicad/make_schematic.py - edit the script, not this file"))\n'
        f'  (lib_symbols\n{lib_symbols}  )\n' + "".join(items) +
@@ -244,7 +256,7 @@ sch = (f'(kicad_sch (version 20231120) (generator "eeschema") (generator_version
 
 OUT.mkdir(exist_ok=True)
 (OUT / f"{PROJECT}.kicad_sch").write_text(sch, encoding="utf-8")
-(OUT / f"{PROJECT}.kicad_pro").write_text('{\n  "meta": {"filename": "LiteBox.kicad_pro", "version": 1}\n}\n', encoding="utf-8")
+(OUT / f"{PROJECT}.kicad_pro").write_text('{\n  "meta": {"filename": "' + PROJECT + '.kicad_pro", "version": 1}\n}\n', encoding="utf-8")
 (OUT / "sym-lib-table").write_text('(sym_lib_table\n  (version 7)\n  (lib (name "Jenix_Modules")(type "KiCad")(uri "${KIPRJMOD}/../Jenix_Modules.kicad_sym")(options "")(descr "Lite box modules"))\n)\n', encoding="utf-8")
 (OUT / "fp-lib-table").write_text('(fp_lib_table\n  (version 7)\n  (lib (name "Jenix_Modules")(type "KiCad")(uri "${KIPRJMOD}/../Jenix_Modules.pretty")(options "")(descr "Lite box modules"))\n)\n', encoding="utf-8")
 print(f"wrote {OUT / (PROJECT + '.kicad_sch')}")

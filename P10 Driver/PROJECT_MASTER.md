@@ -103,8 +103,8 @@ use the port name, not the chip pin number, when wiring to the board.
 | 2 | PD5 (D5) | Link **TX** → MAX485 DI, or → C3 RX (via divider, 3.3) | USART1_TX (default) |
 | 3 | PD6 (D6) | Link **RX** ← MAX485 RO, or ← C3 TX | USART1_RX (default) |
 | 4 | PD7 (D7) | **NRST** — leave as reset (tied to PA4 inside) | — |
-| 5 | PA1 (A1) | RTC **SDA** | software I2C (open-drain) |
-| 6 | PA2 (A2) | RTC **SCL** | software I2C (open-drain) |
+| 5 | PA1 (A1) | RTC **SCL** | software I2C (open-drain) |
+| 6 | PA2 (A2) | RTC **SDA** | software I2C (open-drain) |
 | 7 | VSS | GND | |
 | 8 | PD0 (D0) | Button: test pattern / set address / factory reset | GPIO in, pull-up |
 | 9 | VDD | **5 V** | |
@@ -169,7 +169,7 @@ Connect **all GND pins** of the connector together to the MCU GND. Chain more
 tiles with the 16-way ribbon from each tile's output to the next tile's input.
 Keep the first ribbon short (< 30 cm).
 
-**RTC (DS3231 module):** VCC → 5 V, GND → GND, SDA → **A1 (PA1)**, SCL → **A2 (PA2)**.
+**RTC (DS3231 module):** VCC → 5 V, GND → GND, SCL → **A1 (PA1)**, SDA → **A2 (PA2)** (matches the KiCad library, 2026-12-01).
 The module has its own 4.7 kΩ pull-ups (software I2C, pins open-drain).
 
 **Link option A — RS485 (MAX485, manual direction):**
