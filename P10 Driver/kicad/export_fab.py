@@ -133,7 +133,7 @@ def main():
     print("\n".join(links) or "no wire links")
 
     run("pcb", "export", "gerbers", "-o", str(ger) + "/", "--layers",
-        "B.Cu,B.Mask,F.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts", "--subtract-soldermask",
+        "B.Cu,B.Mask,F.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts", "--subtract-soldermask", "--no-netlist",       # no net names (e.g. MCU pins) in the files
         "--use-drill-file-origin", str(pcb))
     run("pcb", "export", "drill", "-o", str(ger) + "/", "--format", "excellon", "--excellon-units", "mm",
         "--generate-map", "--map-format", "pdf", str(pcb))

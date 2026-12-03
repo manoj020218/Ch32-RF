@@ -51,7 +51,7 @@ jenix = (HERE / "Jenix_Modules.kicad_sym").read_text(encoding="utf-8")
 LIBS = {}
 for n in ["CH32V006F8P6_Module_etstore", "ESP32-C3_SuperMini", "MAX98357A_Breakout", "P10_HUB12"]:
     LIBS[f"Jenix_Modules:{n}"] = block(jenix, n)
-for lib, n in [("Device", "R"), ("Device", "Polyfuse"), ("Device", "D_Schottky"), ("Connector_Generic", "Conn_01x02"), ("Connector_Generic", "Conn_01x05"),
+for lib, n in [("Device", "R"), ("Device", "C_Polarized"), ("Device", "Polyfuse"), ("Device", "D_Schottky"), ("Connector_Generic", "Conn_01x02"), ("Connector_Generic", "Conn_01x05"),
                ("power", "+5V"), ("power", "GND"), ("power", "PWR_FLAG")]:
     LIBS[f"{lib}:{n}"] = block((STOCK / f"{lib}.kicad_sym").read_text(encoding="utf-8"), n)
 PINS = {k: pins_of(v) for k, v in LIBS.items()}
@@ -159,15 +159,16 @@ RTC = OUT.name != "LiteBox"          # rev 2 adds the DS1302 header
 CE_PAD = {"C1": "10", "D2": "11"}[os.environ.get("RTC_CE", "C1")]   # DS1302 CE/RST: C1 (PC1) by default
 # ---------------- ESP32-C3 SuperMini (the box's brain) ----------------
 u2 = place("Jenix_Modules:ESP32-C3_SuperMini", "U2", "ESP32-C3 SuperMini", 33 * G, 34 * G, FP + "ESP32-C3_SuperMini")
-connect(u2, {"1": "CH32_RX", "2": "C3_RX", "6": "I2S_DIN", "7": "I2S_LRC", "8": "I2S_BCLK",
+MCU = "MCU1" if RTC else "CH32"      # rev 2: the panel MCU is not named on the board / Gerbers
+connect(u2, {"1": f"{MCU}_RX", "2": "C3_RX", "6": "I2S_DIN", "7": "I2S_LRC", "8": "I2S_BCLK",
              "12": "RESET_BTN", "15": "GND", "16": "+5V"})
 text("ESP32-C3 SuperMini (Wi-Fi, BLE, web page, voice)", 24 * G, 23 * G, 1.5)
 
 # ---------------- CH32V006 module (P10 driver) ----------------
-u1 = place("Jenix_Modules:CH32V006F8P6_Module_etstore", "U1", "CH32V006F8P6 module", 92 * G, 34 * G,
+u1 = place("Jenix_Modules:CH32V006F8P6_Module_etstore", "U1", "MCU1" if RTC else "CH32V006F8P6 module", 92 * G, 34 * G,
            FP + "CH32V006F8P6_Module_etstore")
 connect(u1, {"1": "+5V", "2": "GND", "3": "SWIO", "4": "P10_LAT", "5": "P10_R", "6": "P10_CLK", "7": "P10_B",
-             "8": "P10_A", "9": "P10_OE", "14": "CH32_TX", "15": "CH32_RX",
+             "8": "P10_A", "9": "P10_OE", "14": f"{MCU}_TX", "15": f"{MCU}_RX",
              **({CE_PAD: "RTC_CE", "17": "RTC_CLK", "18": "RTC_DAT"} if RTC else {})})
 text("CH32V006 P10 driver (fw 0.6.0 + bootloader, updates through the C3)", 82 * G, 21 * G, 1.5)
 text("Module prog header VCC/GND/D1 sits in the VCC column (holes C1/D1/E1) - same nets as pins 1/2/3", 82 * G, 52 * G)
@@ -178,7 +179,7 @@ r1 = place("Device:R", "R1", "2k", RX, RY, "Resistor_THT:R_Axial_DIN0207_L6.3mm_
            fields_dy=(-1.27, 1.27), fx=3.81)
 r2 = place("Device:R", "R2", "3.3k", RX, RY + 4 * G, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
            fields_dy=(4 * G - 1.27, 4 * G + 1.27), fx=3.81)
-label(r1["1"], "CH32_TX")
+label(r1["1"], f"{MCU}_TX")
 wire(r1["2"][0], r1["2"][1], r2["1"][0], r2["1"][1])
 jy = RY + 2 * G
 junction(RX, jy)
@@ -216,6 +217,12 @@ label(d1["2"], "VIN_F")
 power(d1["1"], "+5V")
 flag(d1["1"])
 text("DC in -> PTC (top) -> SS34 Schottky (SMD, bottom side) -> +5V: short / reverse protection", 98 * G, 54 * G)
+if RTC:                                  # rev 2: bulk cap right after the SS34 (audio peaks, cable drop)
+    c1 = place("Device:C_Polarized", "C1", "1000uF 16V", 114 * G, 60 * G, "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+               fx=3.81)
+    power(c1["1"], "+5V")
+    power(c1["2"], "GND")
+    text("C1 1000uF 16V bulk. Supply: 5 V SMPS / adaptor only (not a constant-current LED driver)", 98 * G, 52 * G)
 wire(j2["2"][0] - 2.54, j2["2"][1], j2["2"][0] - 2.54, j2["2"][1] + 2 * G)
 pwr_count[0] += 1
 place("power:PWR_FLAG", f"#FLG0{pwr_count[0]:02d}", "PWR_FLAG", j2["2"][0] - 2.54 - 0, j2["2"][1] + 2 * G,
