@@ -19,6 +19,7 @@ DRILL, PAD = 1.0, 1.7         # 0.64 mm square pins
 # ---- MEASURE: centre-to-centre distance between the two pin rows ----
 CH32_ROW_SPACING = 17.78      # owner, perfboard: rows at hole 1 and hole 8 (7 x 2.54)
 C3_ROW_SPACING = 15.24        # owner, perfboard: rows at hole 1 and hole 7 (6 x 2.54)
+SPK_ROW = 12.7               # MAX98357A: pin row -> speaker terminal pads, centre to centre (owner: 12-13 mm, measure!)
 
 # ------------------------------------------------------------------ parts
 PARTS = [
@@ -57,8 +58,10 @@ PARTS = [
               "Speaker terminal and two mounting holes on the module's top edge.",
         rows=[["LRC", "BCLK", "DIN", "GAIN", "SD", "GND", "VIN"]],
         row_spacing=0, body=(17.5, 18.5), body_dx=-1.13, body_dy=-16.25,
-        note="SPK - +", note_xy=(7.62, -12.6),
-        extra=[("8", "SPK-", 3 * P - 1.75, -15.4), ("9", "SPK+", 3 * P + 1.75, -15.4)],
+        # owner 2026-12-04: speaker terminal row is 12-13 mm from the pin row (was 15.4, read from a photo).
+        # Adafruit board 17.8 mm tall, pins 0.05" from one edge, 3.5 mm terminal at the other -> 0.5" = 12.7 mm.
+        note="SPK - +", note_xy=(7.62, -10.2),
+        extra=[("8", "SPK-", 3 * P - 1.75, -SPK_ROW), ("9", "SPK+", 3 * P + 1.75, -SPK_ROW)],
         sym_left=["VIN", "GND", "SD", "GAIN"], sym_right=["LRC", "BCLK", "DIN", "SPK+", "SPK-"],
         pin_func={},
     ),

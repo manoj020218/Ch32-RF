@@ -189,12 +189,17 @@ text("R1/R2: 5 V TX of the CH32 -> 3.1 V for the C3 RX", 55 * G, 37 * G)
 
 # ---------------- MAX98357A amplifier ----------------
 u3 = place("Jenix_Modules:MAX98357A_Breakout", "U3", "MAX98357A", 33 * G, 66 * G, FP + "MAX98357A_Breakout")
-connect(u3, {"1": "I2S_LRC", "2": "I2S_BCLK", "3": "I2S_DIN", "4": "GND" if RTC else None, "6": "GND", "7": "+5V", "8": "SPK-", "9": "SPK+"})
+connect(u3, {"1": "I2S_LRC", "2": "I2S_BCLK", "3": "I2S_DIN", "4": "AMP_GAIN" if RTC else None, "6": "GND", "7": "+5V", "8": "SPK-", "9": "SPK+"})
 text("Speaker out (module terminal, 15.4 mm from the pin row) -> J4 -> 2 wires to the RCA", 24 * G, 76 * G)
 j4 = place("Connector_Generic:Conn_01x02", "J4", "SPEAKER / RCA OUT", 58 * G, 66 * G, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 label(j4["1"], "SPK+")
 label(j4["2"], "SPK-")
-text("GAIN to GND = 12 dB, SD open = on" if RTC else "GAIN open = 9 dB, SD open = on", 24 * G, 78 * G)
+if RTC:                                  # owner 2026-12-04: GAIN through 100k to GND = 15 dB (was 12 dB, tied to GND)
+    r3 = place("Device:R", "R3", "100k", 46 * G, 72 * G, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+               fx=3.81)
+    label(r3["1"], "AMP_GAIN")
+    power(r3["2"], "GND")
+text("GAIN 100k to GND (R3) = 15 dB, SD open = on" if RTC else "GAIN open = 9 dB, SD open = on", 24 * G, 78 * G)
 
 # ---------------- HUB12 to the first P10 tile ----------------
 j1 = place("Jenix_Modules:P10_HUB12", "J1", "P10 HUB12 (to tile 1)", 132 * G, 34 * G, FP + "P10_HUB12_IDC_2x08_P2.54mm_Vertical")
@@ -263,7 +268,20 @@ sch = (f'(kicad_sch (version 20231120) (generator "eeschema") (generator_version
 
 OUT.mkdir(exist_ok=True)
 (OUT / f"{PROJECT}.kicad_sch").write_text(sch, encoding="utf-8")
-(OUT / f"{PROJECT}.kicad_pro").write_text('{\n  "meta": {"filename": "' + PROJECT + '.kicad_pro", "version": 1}\n}\n', encoding="utf-8")
+# KiCad keeps the net classes in the project file: keep the one KiCad saved and set the PCB supplier's
+# minimum gap there (0.4 mm copper to copper, owner 2026-12-04), or DRC and routing fall back to 0.2 mm.
+import json
+pro = OUT / f"{PROJECT}.kicad_pro"
+pj = json.loads(pro.read_text(encoding="utf-8")) if pro.exists() else {"meta": {"filename": f"{PROJECT}.kicad_pro", "version": 1}}
+classes = pj.setdefault("net_settings", {}).setdefault("classes", [])
+default = next((c for c in classes if c.get("name") == "Default"), None)
+if default is None:
+    default = {"name": "Default", "priority": 2147483647}
+    classes.append(default)
+default.update({"clearance": 0.4, "track_width": 0.8, "via_diameter": 1.8, "via_drill": 0.9})
+pj.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rules", {}).update(
+    {"min_clearance": 0.4, "min_track_width": 0.5})
+pro.write_text(json.dumps(pj, indent=2) + "\n", encoding="utf-8")
 (OUT / "sym-lib-table").write_text('(sym_lib_table\n  (version 7)\n  (lib (name "Jenix_Modules")(type "KiCad")(uri "${KIPRJMOD}/../Jenix_Modules.kicad_sym")(options "")(descr "Lite box modules"))\n)\n', encoding="utf-8")
 (OUT / "fp-lib-table").write_text('(fp_lib_table\n  (version 7)\n  (lib (name "Jenix_Modules")(type "KiCad")(uri "${KIPRJMOD}/../Jenix_Modules.pretty")(options "")(descr "Lite box modules"))\n)\n', encoding="utf-8")
 print(f"wrote {OUT / (PROJECT + '.kicad_sch')}")

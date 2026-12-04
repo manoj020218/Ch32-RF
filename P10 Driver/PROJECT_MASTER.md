@@ -536,3 +536,18 @@ Claude) continues from there.
 - **Bugs fixed:** 0.5.1 scroll trails with two frame copies (`draw` pointer now `volatile`, the ISR swaps it);
   bootloader v1 jumped to 0x08001000 instead of the linked 0x1000 (app crashed, panel dark) - v2 fixed.
 - **0.5.2:** scroll speeds 1..5 = 6/10/15/22/30 px/s (half of before); default 3 (owner: keep normal).
+
+## 2026-12-04 — Lite box PCB rev 2: 0.4 mm clearance + GAIN resistor
+
+- PCB supplier's minimum copper gap is 0.4 mm. The rev 2 board had been routed at KiCad's default 0.2 mm,
+  because `make_schematic.py` rewrote `LiteBox_rev2.kicad_pro` and lost the 0.4 mm net class (10 spots at
+  0.20–0.35 mm). Fixed: the generator now keeps the project file and sets Default clearance 0.4 mm,
+  track 0.8 mm. The whole board was re-routed at 0.4 mm (single-sided, no wire links).
+- MAX98357A GAIN (U3 pin 4) now goes to GND through **R3 100k** (15 dB; it was tied to GND = 12 dB).
+  R3 sits just below U3's pin row.
+- `kicad/update_rev2_board.py` updates the board in place (keeps the hand-placed C1, H1–H3, U3):
+  R3, nets from the netlist, then `route_pcb.py` and `export_fab.py`.
+- DRC 0 violations (with schematic parity), ERC 0. Gerbers: `kicad/LiteBox_rev2/fab/JTD-L1_rev2_gerber.zip`.
+- MAX98357A footprint corrected: speaker terminal pads 15.4 → **12.7 mm** from the pin row, centre to centre
+  (owner measured 12–13 mm; the Adafruit board is 17.8 mm tall). Set by `SPK_ROW` in `make_jenix_lib.py`.
+  Board re-routed again at 0.4 mm: DRC 0, no wire links. Confirm with a caliper on the real module before ordering.

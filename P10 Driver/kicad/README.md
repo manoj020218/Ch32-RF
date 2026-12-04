@@ -38,3 +38,4 @@ Read from photos, so confirm with a caliper, change at the top of `make_jenix_li
 1. CH32 module: centre-to-centre distance between its two pin rows (set 15.24 mm).
 2. ESP32-C3 SuperMini: distance between its two pin rows (set 15.24 mm).
 3. MAX98357A: distance from the pin row to the board's top edge (set 16.25 mm; only moves the outline).
+4. MAX98357A: pin row to speaker terminal pads, centre to centre (`SPK_ROW`, set 12.7 mm; owner measured 12-13 mm).
