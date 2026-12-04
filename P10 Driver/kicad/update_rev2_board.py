@@ -6,7 +6,7 @@
 The rev 2 board has hand-placed parts the generator does not make (C1, H1-H3, moved U3), so it is
 updated in place instead of regenerated:
 - R3 100k (MAX98357A GAIN -> GND = 15 dB) placed under the amplifier's pin row, GAIN pad 4 on the new net.
-- U3 reloaded from Jenix_Modules.pretty (speaker pads now 12.7 mm from the pin row).
+- U3 reloaded from Jenix_Modules.pretty (Adafruit fab print: speaker pads 12.95 mm from the pin row, 2 x 3.2 mm spacer holes).
 - every pad takes its net from LiteBox_rev2.net, every footprint links to its new schematic symbol.
 - all tracks are removed and a fresh DSN is written: route_pcb.py re-routes at the 0.4 mm clearance
   the PCB supplier asked for (net class in LiteBox_rev2.kicad_pro).
@@ -44,6 +44,8 @@ def main():
         fp.SetPosition(pcbnew.VECTOR2I(mm(R3_PAD1[0]), mm(R3_PAD1[1])))
         board.Add(fp)
     board.FindFootprintByReference("R3").SetPosition(pcbnew.VECTOR2I(mm(R3_PAD1[0]), mm(R3_PAD1[1])))
+    r3 = board.FindFootprintByReference("R3")        # label under the body: U3's outline is just above
+    r3.Reference().SetPosition(pcbnew.VECTOR2I(mm(R3_PAD1[0] + 3.81), mm(R3_PAD1[1] + 2.4)))
     # Library footprints changed (MAX98357A speaker pads 15.4 -> 12.7 mm from the pin row): reload them in place.
     for ref, name in [("U3", "MAX98357A_Breakout")]:
         old = board.FindFootprintByReference(ref)

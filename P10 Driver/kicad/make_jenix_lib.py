@@ -19,7 +19,11 @@ DRILL, PAD = 1.0, 1.7         # 0.64 mm square pins
 # ---- MEASURE: centre-to-centre distance between the two pin rows ----
 CH32_ROW_SPACING = 17.78      # owner, perfboard: rows at hole 1 and hole 8 (7 x 2.54)
 C3_ROW_SPACING = 15.24        # owner, perfboard: rows at hole 1 and hole 7 (6 x 2.54)
-SPK_ROW = 12.7               # MAX98357A: pin row -> speaker terminal pads, centre to centre (owner: 12-13 mm, measure!)
+SPK_ROW = 0.51 * 25.4        # MAX98357A (Adafruit fab print, Images/adafruit_products_fabprint.png): pin row 0.10",
+                              # speaker pads 0.61", mounting holes 0.65" above the bottom edge; holes 0.50" apart
+AMP_HOLE_ROW = 0.55 * 25.4    # pin row -> the module's two mounting holes
+AMP_HOLE_DX = 0.25 * 25.4     # each hole left / right of the board centre (= GAIN pin)
+AMP_HOLE_DRILL = 3.2          # our PCB: M3 (or M2.5) spacer holes, no copper
 
 # ------------------------------------------------------------------ parts
 PARTS = [
@@ -54,14 +58,15 @@ PARTS = [
     ),
     dict(
         name="MAX98357A_Breakout",
-        descr="MAX98357A I2S amplifier breakout 17.5x18.5 mm, 1x7 pins 2.54 mm along the bottom edge. "
-              "Speaker terminal and two mounting holes on the module's top edge.",
+        descr="Adafruit MAX98357A I2S amplifier breakout 0.70x0.75 in, 1x7 pins 2.54 mm 0.1 in above the bottom edge. "
+              "Speaker terminal 0.51 in and two mounting holes 0.55 in above the pin row (spacer holes on our PCB).",
         rows=[["LRC", "BCLK", "DIN", "GAIN", "SD", "GND", "VIN"]],
-        row_spacing=0, body=(17.5, 18.5), body_dx=-1.13, body_dy=-16.25,
-        # owner 2026-12-04: speaker terminal row is 12-13 mm from the pin row (was 15.4, read from a photo).
-        # Adafruit board 17.8 mm tall, pins 0.05" from one edge, 3.5 mm terminal at the other -> 0.5" = 12.7 mm.
+        row_spacing=0, body=(0.70 * 25.4, 0.75 * 25.4), body_dx=3 * P - 0.35 * 25.4, body_dy=-0.65 * 25.4,
+        # owner 2026-12-04: speaker terminal row 12-13 mm from the pin row (was 15.4, read from a photo);
+        # exact values from the Adafruit fab print (see SPK_ROW).
         note="SPK - +", note_xy=(7.62, -10.2),
         extra=[("8", "SPK-", 3 * P - 1.75, -SPK_ROW), ("9", "SPK+", 3 * P + 1.75, -SPK_ROW)],
+        holes=[(3 * P - AMP_HOLE_DX, -AMP_HOLE_ROW, AMP_HOLE_DRILL), (3 * P + AMP_HOLE_DX, -AMP_HOLE_ROW, AMP_HOLE_DRILL)],
         sym_left=["VIN", "GND", "SD", "GAIN"], sym_right=["LRC", "BCLK", "DIN", "SPK+", "SPK-"],
         pin_func={},
     ),
@@ -114,6 +119,10 @@ def footprint(part):
     for num, label, ex, ey in part.get("extra", []):
         out += pad(num, ex, ey, False)
         out += fp_text("user", label, ex + 1.6, ey, "F.Fab", 0.5)
+    for hx, hy, hd in part.get("holes", []):     # mounting holes for spacers (no copper)
+        out += (f'  (pad "" np_thru_hole circle (at {f(hx)} {f(hy)}) (size {f(hd)} {f(hd)}) (drill {f(hd)}) '
+                f'(layers "*.Cu" "*.Mask"))\n')
+        out += f'  (fp_circle (center {f(hx)} {f(hy)}) (end {f(hx + hd / 2 + 0.3)} {f(hy)}) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))\n'
     bw, bh = part["body"]
     x0 = part.get("body_dx", 0)
     y0 = part.get("body_dy", -(bh - part["row_spacing"]) / 2)

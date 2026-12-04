@@ -548,6 +548,8 @@ Claude) continues from there.
 - `kicad/update_rev2_board.py` updates the board in place (keeps the hand-placed C1, H1–H3, U3):
   R3, nets from the netlist, then `route_pcb.py` and `export_fab.py`.
 - DRC 0 violations (with schematic parity), ERC 0. Gerbers: `kicad/LiteBox_rev2/fab/JTD-L1_rev2_gerber.zip`.
-- MAX98357A footprint corrected: speaker terminal pads 15.4 → **12.7 mm** from the pin row, centre to centre
-  (owner measured 12–13 mm; the Adafruit board is 17.8 mm tall). Set by `SPK_ROW` in `make_jenix_lib.py`.
-  Board re-routed again at 0.4 mm: DRC 0, no wire links. Confirm with a caliper on the real module before ordering.
+- MAX98357A footprint from the Adafruit fab print (`Images/adafruit_products_fabprint.png`, owner confirmed):
+  board 0.70 × 0.75 in, speaker pads **0.51 in (12.95 mm)** from the pin row (was 15.4 mm, read from a photo),
+  and **two 3.2 mm spacer holes** (no copper) 0.55 in from the pin row, 0.50 in apart, left and right of the
+  speaker terminal, so the module can be held on M3/M2.5 spacers. Values at the top of `make_jenix_lib.py`.
+  Board re-routed at 0.4 mm: DRC 0 with schematic parity, no wire links.
