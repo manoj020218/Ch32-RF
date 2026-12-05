@@ -589,6 +589,6 @@ stays open, so each run is stopped after `ROUTE_TIMEOUT` s (the whole process tr
   value - lower it from the app. (100 = ~15 % on-time with the level² curve.)
 - **C3 Lite 2.1.0:** GPIO10 = amp SD (LOW at boot, HIGH only while audio plays); no status pixel (GPIO4 = J7 IO4);
   W2 relay code only in the W2 build. Carries panel fw 0.7.0 and installs it on the panel by itself.
-- **Box restarting every 1-2 min (open):** a real factory reset needs GPIO3 LOW for 30 s (panel counts down) or an
-  app command. Read `[boot] ... reset=` on the USB log or `resetReason` at http://192.168.5.1/status:
-  `brownout` = 5 V supply, `task_watchdog`/`panic` = firmware.
+- **Box restarting on NEXT (solved 2026-12-05):** `resetReason: brownout` the moment the voice started; the CH32
+  kept running (runs on 5 V direct), the C3's 3.3 V regulator dropped out. Zero-PCB prototype had no bulk capacitor;
+  adding one at the 5 V input fixed it. Rev 2.1 PCB already has C1 1000 uF 16 V on 5 V - always fit it.
