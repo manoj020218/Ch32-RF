@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.4"
     },
-    "CreationDate": "2026-12-04T17:38:43+05:30"
+    "CreationDate": "2026-12-05T10:53:01+05:30"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -27,10 +27,17 @@
       "PadToPad": 0.25,
       "PadToTrack": 0.25,
       "TrackToTrack": 0.4,
-      "MinLineWidth": 0.8
+      "MinLineWidth": 0.8,
+      "TrackToRegion": 0.5,
+      "RegionToRegion": 0.5
     }
   ],
   "FilesAttributes": [
+    {
+      "Path": "LiteBox_rev2-F_Cu.gtl",
+      "FileFunction": "Copper,L1,Top",
+      "FilePolarity": "Positive"
+    },
     {
       "Path": "LiteBox_rev2-B_Cu.gbl",
       "FileFunction": "Copper,L2,Bot",

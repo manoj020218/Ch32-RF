@@ -132,17 +132,20 @@ def main():
         + ("\n".join(links) if links else "none") + "\n", encoding="utf-8")
     print("\n".join(links) or "no wire links")
 
+    board = pcbnew.LoadBoard(str(pcb))      # 2-layer board (rev 2.1): copper on F.Cu too
+    two = any(t.GetLayer() == pcbnew.F_Cu for t in board.GetTracks()) or any(
+        z.GetLayer() == pcbnew.F_Cu and not z.GetIsRuleArea() for z in board.Zones())
     run("pcb", "export", "gerbers", "-o", str(ger) + "/", "--layers",
-        "B.Cu,B.Mask,F.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts", "--subtract-soldermask", "--no-netlist",       # no net names (e.g. MCU pins) in the files
+        ("F.Cu," if two else "") + "B.Cu,B.Mask,F.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts", "--subtract-soldermask", "--no-netlist",       # no net names (e.g. MCU pins) in the files
         "--use-drill-file-origin", str(pcb))
     run("pcb", "export", "drill", "-o", str(ger) + "/", "--format", "excellon", "--excellon-units", "mm",
         "--generate-map", "--map-format", "pdf", str(pcb))
     zpath = fab / f"{NAME}_gerber.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(ger.iterdir()):
-            if f.suffix.lower() not in (".pdf", ".gbrjob"):     # job file says 2 layers: leave it out
+            if f.suffix.lower() != ".pdf" and (two or f.suffix.lower() != ".gbrjob"):   # 1 layer: job file says 2, leave it out
                 z.write(f, f.name)
-    print(f"{zpath.name}: {', '.join(n for n in zipfile.ZipFile(zpath).namelist())}")
+    print(f"{zpath.name} ({'2 layers' if two else '1 layer'}): {', '.join(n for n in zipfile.ZipFile(zpath).namelist())}")
 
     for side in ("top", "bottom"):
         run("pcb", "render", "--side", side, "--width", "1400", "--height", "1600", "--quality", "basic",

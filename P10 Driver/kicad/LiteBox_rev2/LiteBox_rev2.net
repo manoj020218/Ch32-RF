@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "D:\\IOT Device\\Ch32 RF PCB\\P10 Driver\\kicad\\LiteBox_rev2\\LiteBox_rev2.kicad_sch")
-		(date "2026-12-04T16:05:07")
+		(date "2026-12-05T10:44:35")
 		(tool "Eeschema 10.0.4")
 		(sheet
 			(number "1")
@@ -11,8 +11,8 @@
 			(title_block
 				(title "Jenix Token Display Lite (JTD-L1)")
 				(company "Jenix")
-				(rev "2")
-				(date "2026-12-04")
+				(rev "2.1")
+				(date "2026-12-05")
 				(source "LiteBox_rev2.kicad_sch")
 				(comment
 					(number "1")
@@ -93,7 +93,169 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8094c790-8605-4599-a347-57c71dbc2a3c")
+			(tstamps "5229cd5b-d56b-4144-8aba-eec8f6ca5d0e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100nF")
+			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox_rev2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox_rev2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fcdd9afb-2cbd-4a5b-b94e-47d50e0ab422")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100nF")
+			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox_rev2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox_rev2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a1c698da-7939-4277-b3db-48c0077c1037")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100nF")
+			(footprint "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox_rev2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox_rev2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0d79665f-8123-420a-bbcc-6781a641a380")
 			(units
 				(unit
 					(name "A")
@@ -147,7 +309,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "aa98479b-614e-4d52-8cb5-5357d30b9de4")
+			(tstamps "c99737a8-8497-4c48-8d29-37bcdc9a4a79")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "SMBJ6.0A")
+			(footprint "Diode_SMD:D_SMB_Handsoldering")
+			(fields
+				(field
+					(name "Footprint") "Diode_SMD:D_SMB_Handsoldering")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Zener")
+				(description "Zener diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox_rev2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox_rev2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cc2d686b-5da1-48ce-a5e6-826f7f63b664")
 			(units
 				(unit
 					(name "A")
@@ -201,7 +417,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ab304726-1635-4883-bcea-a9baaf480077")
+			(tstamps "3f02c21d-a2bc-4e88-920d-2c0305ad1e7f")
 			(units
 				(unit
 					(name "A")
@@ -247,7 +463,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "da498131-e5fa-4644-aeee-02a9f2a73720")
+			(tstamps "88c18e86-1da1-4f63-aec1-ed25e15bca6e")
 			(units
 				(unit
 					(name "A")
@@ -343,7 +559,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c331e6e0-6c86-4591-b999-6c94d69d3998")
+			(tstamps "eb8ef98a-a96a-48c4-a3e7-284f2d8a8048")
 			(units
 				(unit
 					(name "A")
@@ -397,7 +613,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "74d8db8b-db27-4ed1-9391-950280823287")
+			(tstamps "d3491f8b-d3e0-4fa0-bca3-4d1ebbc8e7a0")
 			(units
 				(unit
 					(name "A")
@@ -451,7 +667,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "aa27a58c-19c7-413a-857e-b58843038b75")
+			(tstamps "cfcc2326-4d15-48b1-9bb5-3c3280cc3cf4")
 			(units
 				(unit
 					(name "A")
@@ -505,7 +721,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d3f182bf-3a73-4292-93ce-226a1fcb8cee")
+			(tstamps "2b0970c6-2c07-4b36-963b-4951476f5894")
 			(units
 				(unit
 					(name "A")
@@ -559,7 +775,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5e662cb6-41c5-41e0-a61a-c15e7fd5bbc7")
+			(tstamps "804e387b-4289-453b-bb2f-162f1f5a5fd4")
 			(units
 				(unit
 					(name "A")
@@ -578,6 +794,72 @@
 						)
 						(pin
 							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J7")
+			(value "EXPANSION")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x06")
+				(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox_rev2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox_rev2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "98b6b0b1-b947-4c6e-9b93-bb1f631357c9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
 						)
 					)
 				)
@@ -622,7 +904,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b479e81c-a8ae-4ed7-b8aa-3592bfb42c9c")
+			(tstamps "680a8b0d-c375-45e0-8c8e-b5cb3cb0be9d")
 			(units
 				(unit
 					(name "A")
@@ -676,7 +958,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ef691e7c-b8f6-4fdc-9338-dc4e92feed68")
+			(tstamps "b72cafb0-e4c1-4e97-88ba-1cf74d8bce8b")
 			(units
 				(unit
 					(name "A")
@@ -730,7 +1012,273 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b55f48fa-b854-44b9-91a1-41e6f29a114e")
+			(tstamps "f2f62651-42e2-4137-9113-2f1ed153b799")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "10k")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox_rev2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox_rev2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f00a48b8-da3f-4398-afff-d167179b4d9f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "33")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox_rev2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox_rev2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e9b06a6d-b61e-48bc-9b8e-621b3c7f21dd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "33")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox_rev2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox_rev2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "82a513ef-78d6-41b2-92f8-52e6c41f9598")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "33")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox_rev2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox_rev2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "17afcdce-c0ee-499e-976f-ef9ed319c7e8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "RESET 6x6")
+			(footprint "Button_Switch_THT:SW_PUSH_6mm")
+			(fields
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "LiteBox_rev2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LiteBox_rev2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "af19506c-8801-4e16-bfab-f2a13a3dbffe")
 			(units
 				(unit
 					(name "A")
@@ -776,7 +1324,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dadec21d-84c6-4428-9b6c-acac202c5f05")
+			(tstamps "dbeec7f7-6364-46c7-ac67-cdf863c6b6e6")
 			(units
 				(unit
 					(name "A")
@@ -876,7 +1424,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d42c00f0-db00-4083-9adf-9e9c6a13805b")
+			(tstamps "8f6eed86-be37-4724-abab-b3a32b8466e1")
 			(units
 				(unit
 					(name "A")
@@ -950,7 +1498,7 @@
 			(libsource
 				(lib "Jenix_Modules")
 				(part "MAX98357A_Breakout")
-				(description "MAX98357A I2S amplifier breakout 17.5x18.5 mm, 1x7 pins 2.54 mm along the bottom edge. Speaker terminal and two mounting holes on the module's top edge.")
+				(description "Adafruit MAX98357A I2S amplifier breakout 0.70x0.75 in, 1x7 pins 2.54 mm 0.1 in above the bottom edge. Speaker terminal 0.51 in and two mounting holes 0.55 in above the pin row (spacer holes on our PCB).")
 			)
 			(property
 				(name "Sheetname")
@@ -964,7 +1512,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4fef951e-5531-4af7-a453-d2c52ccfe136")
+			(tstamps "35a010f8-81a5-4586-bb59-32fc61975c78")
 			(units
 				(unit
 					(name "A")
@@ -1088,6 +1636,94 @@
 			)
 		)
 		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x06")
+			(description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x06")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
 			(lib "Device")
 			(part "C_Polarized")
 			(description "Polarized capacitor")
@@ -1144,6 +1780,43 @@
 				)
 				(field
 					(name "Description") "Schottky diode")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D_Zener")
+			(description "Zener diode")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_Zener")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Zener diode")
 			)
 			(pins
 				(pin
@@ -1450,7 +2123,7 @@
 		(libpart
 			(lib "Jenix_Modules")
 			(part "MAX98357A_Breakout")
-			(description "MAX98357A I2S amplifier breakout 17.5x18.5 mm, 1x7 pins 2.54 mm along the bottom edge. Speaker terminal and two mounting holes on the module's top edge.")
+			(description "Adafruit MAX98357A I2S amplifier breakout 0.70x0.75 in, 1x7 pins 2.54 mm 0.1 in above the bottom edge. Speaker terminal 0.51 in and two mounting holes 0.55 in above the pin row (spacer holes on our PCB).")
 			(fields
 				(field
 					(name "Reference") "U")
@@ -1462,7 +2135,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "MAX98357A I2S amplifier breakout 17.5x18.5 mm, 1x7 pins 2.54 mm along the bottom edge. Speaker terminal and two mounting holes on the module's top edge.")
+					(name "Description") "Adafruit MAX98357A I2S amplifier breakout 0.70x0.75 in, 1x7 pins 2.54 mm 0.1 in above the bottom edge. Speaker terminal 0.51 in and two mounting holes 0.55 in above the pin row (spacer holes on our PCB).")
 			)
 			(pins
 				(pin
@@ -1612,6 +2285,37 @@
 				)
 			)
 		)
+		(libpart
+			(lib "Switch")
+			(part "SW_Push")
+			(description "Push button switch, generic, two pins")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW_Push")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Push button switch, generic, two pins")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
 	)
 	(libraries
 		(library
@@ -1626,6 +2330,10 @@
 			(logical "Jenix_Modules")
 			(uri "${KIPRJMOD}/../Jenix_Modules.kicad_sym")
 		)
+		(library
+			(logical "Switch")
+			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
+		)
 	)
 	(nets
 		(net
@@ -1638,13 +2346,40 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "D1")
 				(pin "1")
 				(pinfunction "K_1")
 				(pintype "passive")
 			)
 			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "J6")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
 				(pin "1")
 				(pinfunction "Pin_1_1")
 				(pintype "passive")
@@ -1686,6 +2421,45 @@
 		)
 		(net
 			(code "3")
+			(name "/AMP_SD")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "IO10_3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "SD_5")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "4")
+			(name "/C3_3V3")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "14")
+				(pinfunction "3V3_14")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "5")
 			(name "/C3_RX")
 			(class "Default")
 			(node
@@ -1706,7 +2480,106 @@
 			)
 		)
 		(net
-			(code "4")
+			(code "6")
+			(name "/EXP_IO")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "13")
+				(pinfunction "IO4_LED_13")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "7")
+			(name "/EXP_RX")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "10")
+				(pinfunction "IO1_DE_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "8")
+			(name "/EXP_TX")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "9")
+				(pinfunction "IO0_9")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "9")
+			(name "/HUB_CLK")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "CLK_8")
+				(pintype "input")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/HUB_LAT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "10")
+				(pinfunction "LAT_10")
+				(pintype "input")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/HUB_R")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "12")
+				(pinfunction "R_12")
+				(pintype "input")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
 			(name "/I2S_BCLK")
 			(class "Default")
 			(node
@@ -1723,7 +2596,7 @@
 			)
 		)
 		(net
-			(code "5")
+			(code "13")
 			(name "/I2S_DIN")
 			(class "Default")
 			(node
@@ -1740,7 +2613,7 @@
 			)
 		)
 		(net
-			(code "6")
+			(code "14")
 			(name "/I2S_LRC")
 			(class "Default")
 			(node
@@ -1757,7 +2630,7 @@
 			)
 		)
 		(net
-			(code "7")
+			(code "15")
 			(name "/MCU1_RX")
 			(class "Default")
 			(node
@@ -1774,7 +2647,7 @@
 			)
 		)
 		(net
-			(code "8")
+			(code "16")
 			(name "/MCU1_TX")
 			(class "Default")
 			(node
@@ -1790,7 +2663,7 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "17")
 			(name "/P10_A")
 			(class "Default")
 			(node
@@ -1807,7 +2680,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "18")
 			(name "/P10_B")
 			(class "Default")
 			(node
@@ -1824,14 +2697,13 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "19")
 			(name "/P10_CLK")
 			(class "Default")
 			(node
-				(ref "J1")
-				(pin "8")
-				(pinfunction "CLK_8")
-				(pintype "input")
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -1841,14 +2713,13 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "20")
 			(name "/P10_LAT")
 			(class "Default")
 			(node
-				(ref "J1")
-				(pin "10")
-				(pinfunction "LAT_10")
-				(pintype "input")
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -1858,7 +2729,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "21")
 			(name "/P10_OE")
 			(class "Default")
 			(node
@@ -1875,14 +2746,13 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "22")
 			(name "/P10_R")
 			(class "Default")
 			(node
-				(ref "J1")
-				(pin "12")
-				(pinfunction "R_12")
-				(pintype "input")
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -1892,13 +2762,19 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "23")
 			(name "/RESET_BTN")
 			(class "Default")
 			(node
 				(ref "J3")
 				(pin "1")
 				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -1909,7 +2785,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "24")
 			(name "/RTC_CE")
 			(class "Default")
 			(node
@@ -1926,7 +2802,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "25")
 			(name "/RTC_CLK")
 			(class "Default")
 			(node
@@ -1943,7 +2819,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "26")
 			(name "/RTC_DAT")
 			(class "Default")
 			(node
@@ -1960,7 +2836,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "27")
 			(name "/SPK+")
 			(class "Default")
 			(node
@@ -1977,7 +2853,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "28")
 			(name "/SPK-")
 			(class "Default")
 			(node
@@ -1994,7 +2870,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "29")
 			(name "/SWIO")
 			(class "Default")
 			(node
@@ -2011,7 +2887,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "30")
 			(name "/VIN_F")
 			(class "Default")
 			(node
@@ -2027,7 +2903,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "31")
 			(name "/VIN_RAW")
 			(class "Default")
 			(node
@@ -2043,12 +2919,33 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "32")
 			(name "GND")
 			(class "Default")
 			(node
 				(ref "C1")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
@@ -2118,6 +3015,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "J7")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
 				(ref "R2")
 				(pin "2")
 				(pintype "passive")
@@ -2125,6 +3028,17 @@
 			(node
 				(ref "R3")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "2_2")
 				(pintype "passive")
 			)
 			(node
@@ -2147,7 +3061,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "33")
 			(name "unconnected-(J1-C-Pad6)")
 			(class "Default")
 			(node
@@ -2158,7 +3072,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "34")
 			(name "unconnected-(J1-D-Pad16)")
 			(class "Default")
 			(node
@@ -2169,7 +3083,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "35")
 			(name "unconnected-(J1-G-Pad14)")
 			(class "Default")
 			(node
@@ -2180,7 +3094,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "36")
 			(name "unconnected-(U1-C0_LED-Pad20)")
 			(class "Default")
 			(node
@@ -2191,7 +3105,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "37")
 			(name "unconnected-(U1-D0_BTN-Pad19)")
 			(class "Default")
 			(node
@@ -2202,7 +3116,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "38")
 			(name "unconnected-(U1-D2-Pad11)")
 			(class "Default")
 			(node
@@ -2213,7 +3127,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "39")
 			(name "unconnected-(U1-D3-Pad12)")
 			(class "Default")
 			(node
@@ -2224,7 +3138,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "40")
 			(name "unconnected-(U1-D4_DE-Pad13)")
 			(class "Default")
 			(node
@@ -2235,7 +3149,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "41")
 			(name "unconnected-(U1-D7_NRST-Pad16)")
 			(class "Default")
 			(node
@@ -2246,40 +3160,7 @@
 			)
 		)
 		(net
-			(code "34")
-			(name "unconnected-(U2-3V3-Pad14)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "14")
-				(pinfunction "3V3_14")
-				(pintype "power_in+no_connect")
-			)
-		)
-		(net
-			(code "35")
-			(name "unconnected-(U2-IO0-Pad9)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "9")
-				(pinfunction "IO0_9")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "36")
-			(name "unconnected-(U2-IO1_DE-Pad10)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "10")
-				(pinfunction "IO1_DE_10")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "37")
+			(code "42")
 			(name "unconnected-(U2-IO2_strap-Pad11)")
 			(class "Default")
 			(node
@@ -2290,18 +3171,7 @@
 			)
 		)
 		(net
-			(code "38")
-			(name "unconnected-(U2-IO4_LED-Pad13)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "13")
-				(pinfunction "IO4_LED_13")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "39")
+			(code "43")
 			(name "unconnected-(U2-IO8_strap-Pad5)")
 			(class "Default")
 			(node
@@ -2312,35 +3182,13 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "44")
 			(name "unconnected-(U2-IO9_BOOT-Pad4)")
 			(class "Default")
 			(node
 				(ref "U2")
 				(pin "4")
 				(pinfunction "IO9_BOOT_4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "41")
-			(name "unconnected-(U2-IO10-Pad3)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "3")
-				(pinfunction "IO10_3")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "42")
-			(name "unconnected-(U3-SD-Pad5)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "5")
-				(pinfunction "SD_5")
 				(pintype "bidirectional+no_connect")
 			)
 		)

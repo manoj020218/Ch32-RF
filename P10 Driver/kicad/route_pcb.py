@@ -65,8 +65,9 @@ def main():
     dsn = pcb.with_suffix(".dsn")
     one = pcb.with_name(pcb.stem + "_1side.dsn")
     t = dsn.read_text(encoding="utf-8")
-    t2 = t.replace("(layer F.Cu\n      (type signal)", "(layer F.Cu\n      (type power)", 1)
-    if t2 == t:
+    two = os.environ.get("ROUTE_LAYERS", "1") == "2"      # rev 2.1: 2-layer board, tracks on both sides + vias
+    t2 = t if two else t.replace("(layer F.Cu\n      (type signal)", "(layer F.Cu\n      (type power)", 1)
+    if t2 == t and not two:
         raise SystemExit("could not mark F.Cu as a plane in the DSN")
     one.write_text(t2, encoding="utf-8")
     # Freerouting is not deterministic and its own "unrouted" count does not always match what
@@ -75,21 +76,28 @@ def main():
     best = None
     for run in range(int(os.environ.get("ROUTE_RUNS", "6"))):
         ses_try = pcb.with_name(f"{pcb.stem}_1side_{run}.ses")
-        try:
-            log = subprocess.run(["java", "-Xmx3g", "-jar", str(JAR), "-de", str(one), "-do", str(ses_try),
-                                  "-mp", "20", "--gui.enabled=false"], capture_output=True, text=True, timeout=600)
-        except subprocess.TimeoutExpired:
-            print(f"run {run}: too slow, skipped", flush=True)
-            continue
+        # Freerouting 2.1 ignores its pass limit and never ends while a connection stays open: stop it after
+        # ROUTE_TIMEOUT s and kill the whole process tree (the Windows java launcher leaves a child running).
+        logf = pcb.with_name(f"{pcb.stem}_route_{run}.log")
+        with open(logf, "w", encoding="utf-8", errors="replace") as lf:
+            p = subprocess.Popen(["java", "-Xmx3g", "-jar", str(JAR), "-de", str(one), "-do", str(ses_try),
+                                  "-mp", "20", "--gui.enabled=false"], stdout=lf, stderr=subprocess.STDOUT)
+            try:
+                p.wait(timeout=int(os.environ.get("ROUTE_TIMEOUT", "300")))
+            except subprocess.TimeoutExpired:
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+                p.wait()
+        log = subprocess.CompletedProcess([], 0, logf.read_text(encoding="utf-8", errors="replace"), "")
+        logf.unlink()
         if not ses_try.exists():
-            print(f"run {run}: no result", flush=True)
+            print(f"run {run}: no result (router did not finish)", flush=True)
             continue
         pcb.write_bytes(base_pcb)
         board = pcbnew.LoadBoard(str(pcb))
         if not pcbnew.ImportSpecctraSES(board, str(ses_try)):
             print(f"run {run}: SES import failed", flush=True)
             continue
-        on_top = sum(1 for tr in board.GetTracks() if tr.GetLayer() != pcbnew.B_Cu)
+        on_top = 0 if two else sum(1 for tr in board.GetTracks() if tr.GetLayer() != pcbnew.B_Cu)
         length = sum(pcbnew.ToMM(tr.GetLength()) for tr in board.GetTracks())
         board.Save(str(pcb))
         rpt = pcb.with_name(pcb.stem + "_check.rpt")

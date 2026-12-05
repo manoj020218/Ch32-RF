@@ -51,7 +51,7 @@ jenix = (HERE / "Jenix_Modules.kicad_sym").read_text(encoding="utf-8")
 LIBS = {}
 for n in ["CH32V006F8P6_Module_etstore", "ESP32-C3_SuperMini", "MAX98357A_Breakout", "P10_HUB12"]:
     LIBS[f"Jenix_Modules:{n}"] = block(jenix, n)
-for lib, n in [("Device", "R"), ("Device", "C_Polarized"), ("Device", "Polyfuse"), ("Device", "D_Schottky"), ("Connector_Generic", "Conn_01x02"), ("Connector_Generic", "Conn_01x05"),
+for lib, n in [("Device", "R"), ("Device", "C_Polarized"), ("Device", "C"), ("Device", "D_Zener"), ("Switch", "SW_Push"), ("Device", "Polyfuse"), ("Device", "D_Schottky"), ("Connector_Generic", "Conn_01x02"), ("Connector_Generic", "Conn_01x05"), ("Connector_Generic", "Conn_01x06"),
                ("power", "+5V"), ("power", "GND"), ("power", "PWR_FLAG")]:
     LIBS[f"{lib}:{n}"] = block((STOCK / f"{lib}.kicad_sym").read_text(encoding="utf-8"), n)
 PINS = {k: pins_of(v) for k, v in LIBS.items()}
@@ -156,11 +156,12 @@ def connect(pins, mapping):
 
 FP = "Jenix_Modules:"
 RTC = OUT.name != "LiteBox"          # rev 2 adds the DS1302 header
+REV = "2.1" if RTC else "1"        # rev 2.1 (2026-12-04): 2 layers, amp mute, TVS, 100nF, HUB12 33R, reset button, J7
 CE_PAD = {"C1": "10", "D2": "11"}[os.environ.get("RTC_CE", "C1")]   # DS1302 CE/RST: C1 (PC1) by default
 # ---------------- ESP32-C3 SuperMini (the box's brain) ----------------
 u2 = place("Jenix_Modules:ESP32-C3_SuperMini", "U2", "ESP32-C3 SuperMini", 33 * G, 34 * G, FP + "ESP32-C3_SuperMini")
 MCU = "MCU1" if RTC else "CH32"      # rev 2: the panel MCU is not named on the board / Gerbers
-connect(u2, {"1": f"{MCU}_RX", "2": "C3_RX", "6": "I2S_DIN", "7": "I2S_LRC", "8": "I2S_BCLK",
+connect(u2, {"1": f"{MCU}_RX", "2": "C3_RX", **({"3": "AMP_SD", "9": "EXP_TX", "10": "EXP_RX", "13": "EXP_IO", "14": "C3_3V3"} if RTC else {}), "6": "I2S_DIN", "7": "I2S_LRC", "8": "I2S_BCLK",
              "12": "RESET_BTN", "15": "GND", "16": "+5V"})
 text("ESP32-C3 SuperMini (Wi-Fi, BLE, web page, voice)", 24 * G, 23 * G, 1.5)
 
@@ -189,8 +190,8 @@ text("R1/R2: 5 V TX of the CH32 -> 3.1 V for the C3 RX", 55 * G, 37 * G)
 
 # ---------------- MAX98357A amplifier ----------------
 u3 = place("Jenix_Modules:MAX98357A_Breakout", "U3", "MAX98357A", 33 * G, 66 * G, FP + "MAX98357A_Breakout")
-connect(u3, {"1": "I2S_LRC", "2": "I2S_BCLK", "3": "I2S_DIN", "4": "AMP_GAIN" if RTC else None, "6": "GND", "7": "+5V", "8": "SPK-", "9": "SPK+"})
-text("Speaker out (module terminal, 15.4 mm from the pin row) -> J4 -> 2 wires to the RCA", 24 * G, 76 * G)
+connect(u3, {"1": "I2S_LRC", "2": "I2S_BCLK", "3": "I2S_DIN", "4": "AMP_GAIN" if RTC else None, "5": "AMP_SD" if RTC else None, "6": "GND", "7": "+5V", "8": "SPK-", "9": "SPK+"})
+text("Speaker out (module terminal, 0.51 in from the pin row) -> J4 -> 2 wires to the RCA", 24 * G, 76 * G)
 j4 = place("Connector_Generic:Conn_01x02", "J4", "SPEAKER / RCA OUT", 58 * G, 66 * G, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 label(j4["1"], "SPK+")
 label(j4["2"], "SPK-")
@@ -199,12 +200,28 @@ if RTC:                                  # owner 2026-12-04: GAIN through 100k t
                fx=3.81)
     label(r3["1"], "AMP_GAIN")
     power(r3["2"], "GND")
-text("GAIN 100k to GND (R3) = 15 dB, SD open = on" if RTC else "GAIN open = 9 dB, SD open = on", 24 * G, 78 * G)
+    # rev 2.1 (owner 2026-12-04): C3 IO10 switches the amp. The breakout has 1M to VIN on SD and the chip
+    # 100k to GND inside: 10k here holds SD < 0.16 V = OFF at boot; IO10 HIGH (3.3 V) = ON, LEFT channel.
+    r4 = place("Device:R", "R4", "10k", 52 * G, 72 * G, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",
+               fx=3.81)
+    label(r4["1"], "AMP_SD")
+    power(r4["2"], "GND")
+text("GAIN 100k to GND (R3) = 15 dB. SD: R4 10k = amp OFF at boot, C3 IO10 HIGH = ON (left / mono slot)" if RTC
+     else "GAIN open = 9 dB, SD open = on", 24 * G, 78 * G)
 
 # ---------------- HUB12 to the first P10 tile ----------------
 j1 = place("Jenix_Modules:P10_HUB12", "J1", "P10 HUB12 (to tile 1)", 132 * G, 34 * G, FP + "P10_HUB12_IDC_2x08_P2.54mm_Vertical")
 connect({k: v for k, v in j1.items() if k not in {str(n) for n in range(3, 16, 2)}},
-        {"1": "P10_OE", "2": "P10_A", "4": "P10_B", "8": "P10_CLK", "10": "P10_LAT", "12": "P10_R"})
+        {"1": "P10_OE", "2": "P10_A", "4": "P10_B", **({"8": "HUB_CLK", "10": "HUB_LAT", "12": "HUB_R"} if RTC else
+                                                          {"8": "P10_CLK", "10": "P10_LAT", "12": "P10_R"})})
+if RTC:   # rev 2.1: series resistors at the MCU end of the fast lines (fit 0 ohm links if the panel does not need them)
+    for i, (ref, sig) in enumerate([("R5", "CLK"), ("R6", "LAT"), ("R7", "R")]):
+        r = place("Device:R", ref, "33", (140 + 6 * i) * G, 62 * G,
+                  "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal", fx=3.81)
+        label(r["1"], f"P10_{sig}")
+        label(r["2"], f"HUB_{sig}")
+    text("R5-R7 33R: damp ringing on the ribbon to the P10", 136 * G, 70 * G)
+    text("(fit 0R links if the panel does not need them)", 136 * G, 72 * G)
 gnd_bus([j1[str(n)] for n in range(3, 16, 2)])
 text("P10 tiles: 5 V straight from the SMPS (not through this board). Only signals + GND here.", 120 * G, 21 * G, 1.5)
 text("Tie all HUB12 GND pins; keep the ribbon to tile 1 short (< 30 cm).", 120 * G, 52 * G)
@@ -239,10 +256,26 @@ j3 = place("Connector_Generic:Conn_01x02", "J3", "RESET BUTTON", 92 * G, 80 * G,
 label(j3["1"], "RESET_BTN")
 power(j3["2"], "GND")
 text("Push button to GND (C3 pull-up). Hold 30 s = factory reset (panel counts down).", 84 * G, 86 * G)
+if RTC:   # rev 2.1: 6x6 mm button on the board; J3 stays for a panel-mount button
+    sw1 = place("Switch:SW_Push", "SW1", "RESET 6x6", 104 * G, 80 * G, "Button_Switch_THT:SW_PUSH_6mm", fields_dy=(-3.81, 3.81))
+    label(sw1["1"], "RESET_BTN")
+    power(sw1["2"], "GND")
 j5 = place("Connector_Generic:Conn_01x02", "J5", "PROG SWIO/GND", 120 * G, 66 * G, "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 label(j5["1"], "SWIO")
 power(j5["2"], "GND")
 text("J5: WCH-LinkE SWDIO -> pin 1, GND -> pin 2 (board powered by its own 5 V) - flash the CH32 in place", 112 * G, 72 * G)
+
+# ---------------- rev 2.1: 5 V protection and decoupling ----------------
+if RTC:
+    for i, (ref, where) in enumerate([("C2", "C3 5V"), ("C3", "CH32 VCC"), ("C4", "amp VIN")]):
+        c = place("Device:C", ref, "100nF", (14 + 7 * i) * G, 90 * G, "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm", fx=3.81)
+        power(c["1"], "+5V")
+        power(c["2"], "GND")
+    d2 = place("Device:D_Zener", "D2", "SMBJ6.0A", 40 * G, 90 * G, "Diode_SMD:D_SMB_Handsoldering", fields_dy=(-3.81, 3.81))
+    power(d2["1"], "+5V")
+    power(d2["2"], "GND")
+    text("C2/C3/C4 100nF ceramic next to the C3 5V, CH32 VCC and amp VIN pins. D2 TVS SMBJ6.0A (SMD, bottom side): 5 V spikes",
+         10 * G, 98 * G)
 
 # ---------------- DS1302 RTC module (rev 2) ----------------
 if RTC:
@@ -252,6 +285,15 @@ if RTC:
     text("J6: DS1302 module (23 x 43 mm, lies flat on the board) VCC GND CLK DAT RST", 112 * G, 94 * G)
     text("CH32 software 3-wire: CLK = A1 (PA1), DAT = A2 (PA2), RST/CE = C1 (PC1)", 112 * G, 96 * G)
 
+# ---------------- rev 2.1: expansion header (HC-12 / LoRa / Zigbee UART module / 433 MHz receiver) ----------------
+if RTC:
+    flag(u2["14"])                                  # C3 3V3 pin drives the header's 3V3 (module LDO, ~200 mA spare)
+    j7 = place("Connector_Generic:Conn_01x06", "J7", "EXPANSION", 140 * G, 84 * G,
+               "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+    connect(j7, {"1": "+5V", "2": "C3_3V3", "3": "GND", "4": "EXP_TX", "5": "EXP_RX", "6": "EXP_IO"})
+    text("J7 expansion: 1 5V, 2 3V3, 3 GND, 4 TX (C3 IO0 -> module RXD), 5 RX (C3 IO1 <- module TXD), 6 IO4", 132 * G, 94 * G)
+    text("HC-12 / LoRa E32-E220 / Zigbee UART (3V3 only) / 433 MHz receiver DATA on IO4. UART1 in firmware.", 132 * G, 96 * G)
+
 # ---------------- write ----------------
 lib_symbols = ""
 for name, blk in LIBS.items():
@@ -260,7 +302,7 @@ for name, blk in LIBS.items():
 
 sch = (f'(kicad_sch (version 20231120) (generator "eeschema") (generator_version "8.0")\n'
        f'  (uuid "{ROOT_UUID}")\n  (paper "A3")\n'
-       f'  (title_block (title "Jenix Token Display Lite (JTD-L1)") (date "{date.today()}") (rev "{2 if RTC else 1}")\n'
+       f'  (title_block (title "Jenix Token Display Lite (JTD-L1)") (date "{date.today()}") (rev "{REV}")\n'
        f'    (company "Jenix") (comment 1 "ESP32-C3 SuperMini + CH32V006 P10 driver + MAX98357A")\n'
        f'    (comment 2 "Generated by kicad/make_schematic.py - edit the script, not this file"))\n'
        f'  (lib_symbols\n{lib_symbols}  )\n' + "".join(items) +
@@ -278,7 +320,7 @@ default = next((c for c in classes if c.get("name") == "Default"), None)
 if default is None:
     default = {"name": "Default", "priority": 2147483647}
     classes.append(default)
-default.update({"clearance": 0.4, "track_width": 0.8, "via_diameter": 1.8, "via_drill": 0.9})
+default.update({"clearance": 0.4, "track_width": 0.8, "via_diameter": 1.2, "via_drill": 0.6})   # rev 2.1: 2 layers
 pj.setdefault("board", {}).setdefault("design_settings", {}).setdefault("rules", {}).update(
     {"min_clearance": 0.4, "min_track_width": 0.5})
 pro.write_text(json.dumps(pj, indent=2) + "\n", encoding="utf-8")

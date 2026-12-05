@@ -553,3 +553,28 @@ Claude) continues from there.
   and **two 3.2 mm spacer holes** (no copper) 0.55 in from the pin row, 0.50 in apart, left and right of the
   speaker terminal, so the module can be held on M3/M2.5 spacers. Values at the top of `make_jenix_lib.py`.
   Board re-routed at 0.4 mm: DRC 0 with schematic parity, no wire links.
+
+## 2026-12-05 — Lite box PCB rev 2.1 (production, 100 pcs): 2 layers + provisions
+
+The owner chose 2 layers because the single-sided board could not route the additions (tracks can't cross).
+Gerbers: `kicad/LiteBox_rev2/fab/JTD-L1_rev2_gerber.zip` (**order as 2 layers**, 1.6 mm FR4, 1 oz).
+DRC 0 with schematic parity, ERC 0, 0.4 mm clearance, 0.8 mm tracks, vias 1.2/0.6 mm, GND pour on the bottom.
+
+| Added | Part | Why |
+|---|---|---|
+| Amp mute | R4 10k SD → GND, SD ↔ C3 **IO10** | Amp OFF at boot; firmware sets IO10 HIGH to play, LOW when silent (no idle hiss) |
+| 5 V protection | D2 SMBJ6.0A TVS (SMD, bottom, next to D1) | Spikes from the adaptor |
+| Decoupling | C2 / C3 / C4 100nF ceramic | At the C3 5V, CH32 VCC and amp VIN pins |
+| HUB12 damping | R5 / R6 / R7 33 Ω in CLK / LAT / R | Ringing on the ribbon; fit 0 Ω links if the panel works better without |
+| Reset button | SW1 6×6 mm, parallel with J3 | On-board button; J3 stays for a panel button |
+| Expansion | J7 1×6: 1 5V, 2 3V3, 3 GND, 4 TX (IO0), 5 RX (IO1), 6 IO4 | HC-12 / LoRa E32-E220 / Zigbee UART (3V3 only) / 433 MHz EV1527 receiver (DATA on IO4): nurse / waiter / remote call pads by firmware only |
+| Silkscreen | rev 2.1, S/N, DATE, QC tick box | Production tracking |
+
+**C3 firmware must follow these pin rules:**
+- IO10: output. LOW at start, HIGH while audio plays. HIGH = 3.3 V puts the MAX98357A on the LEFT I2S slot, so send mono audio on the left slot (or the same sample on both).
+- UART1: TX = IO0, RX = IO1 (J7). IO4 is a free GPIO (HC-12 SET, LoRa M0, 433 MHz DATA).
+- Don't use IO0, IO1, IO4 or IO10 for anything else.
+- J7 3V3 comes from the SuperMini's regulator (about 200 mA spare). Power an HC-12 from 3V3 so its UART levels stay at 3.3 V.
+
+Tooling: `route_pcb.py` takes `ROUTE_LAYERS=2`. Freerouting 2.1 ignores its pass limit when a connection
+stays open, so each run is stopped after `ROUTE_TIMEOUT` s (the whole process tree is killed).
