@@ -578,3 +578,17 @@ DRC 0 with schematic parity, ERC 0, 0.4 mm clearance, 0.8 mm tracks, vias 1.2/0.
 
 Tooling: `route_pcb.py` takes `ROUTE_LAYERS=2`. Freerouting 2.1 ignores its pass limit when a connection
 stays open, so each run is stopped after `ROUTE_TIMEOUT` s (the whole process tree is killed).
+
+## 2026-12-05 — panel fw 0.7.0 (power cap) + C3 Lite fw 2.1.0 (rev 2.1 pins)
+
+- **Power cap (CH32, `p10_power_tick()` every 20 ms):** counts the lit LEDs in the shown frame and keeps
+  lit × on-time ≤ `P10_POWER_CAP_PCT` (20 %) of "all LEDs on at full brightness". Tokens / short messages keep
+  the set brightness; a mostly-lit screen (fill, test, big picture) is dimmed. Drops at once, rises over ~0.2 s.
+  Leaves 5 V headroom for the C3 Wi-Fi and the amplifier.
+- **Default brightness 100** (was 200) for indoor use: only for new boards / factory reset; boards keep their saved
+  value - lower it from the app. (100 = ~15 % on-time with the level² curve.)
+- **C3 Lite 2.1.0:** GPIO10 = amp SD (LOW at boot, HIGH only while audio plays); no status pixel (GPIO4 = J7 IO4);
+  W2 relay code only in the W2 build. Carries panel fw 0.7.0 and installs it on the panel by itself.
+- **Box restarting every 1-2 min (open):** a real factory reset needs GPIO3 LOW for 30 s (panel counts down) or an
+  app command. Read `[boot] ... reset=` on the USB log or `resetReason` at http://192.168.5.1/status:
+  `brownout` = 5 V supply, `task_watchdog`/`panic` = firmware.

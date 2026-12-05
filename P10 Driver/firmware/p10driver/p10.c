@@ -25,6 +25,8 @@ static uint8_t *volatile draw;          // copy being drawn (== fb with one copy
 static volatile uint8_t swap_req;
 static volatile uint32_t ms, frames, isr_max;
 static uint16_t oe_ccr = PERIOD_US;
+static uint16_t on_user = PERIOD_US - P10_BLANK_US;   // on-time asked for by p10_brightness()
+static uint16_t on_now  = PERIOD_US - P10_BLANK_US;   // on-time in use (lowered by the power cap)
 static uint8_t blanked;
 static uint8_t phase;                   // phase whose data is in the shift registers
 
@@ -69,13 +71,53 @@ void TIM2_IRQHandler(void)
 	if (t > isr_max) isr_max = t;
 }
 
+static void apply_on(uint16_t on)
+{
+	on_now = on;
+	oe_ccr = PERIOD_US - on;            // PWM mode 2: OE high while CNT >= CH2CVR
+	if (!blanked) TIM2->CH2CVR = oe_ccr;
+}
+
 void p10_brightness(uint8_t level)
 {
 	// Rough gamma (level^2) so low levels stay usable; max leaves the blank window.
 	uint32_t on = ((uint32_t)level * level * (PERIOD_US - P10_BLANK_US)) / (255u * 255u);
 	if (level && !on) on = 1;
-	oe_ccr = PERIOD_US - on;            // PWM mode 2: OE high while CNT >= CH2CVR
-	if (!blanked) TIM2->CH2CVR = oe_ccr;
+	on_user = (uint16_t)on;
+	apply_on(on_user);                  // the next p10_power_tick() lowers it again if needed
+	p10_power_tick();
+}
+
+// Power cap: the tiles' 5 V current ~ (LEDs lit) x (on-time). Keep that product at or below
+// P10_POWER_CAP_PCT of "every LED on at full brightness": a token or short message keeps the
+// brightness the owner set, a mostly-lit screen (fill, big picture, test) is dimmed, so the
+// C3 Wi-Fi and the amplifier always have supply headroom. Lowered at once, raised gently.
+static const uint8_t pop4[16] = {0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4};
+static uint8_t cap_pct = P10_POWER_CAP_PCT;
+
+void p10_power_tick(void)
+{
+	const uint8_t *b = fb;
+	uint32_t lit = 0, n = P10_FB_BYTES;
+	for (uint32_t i = 0; i < n; i++) {
+		uint8_t v = (uint8_t)~b[i];               // inverted: 0 bit = LED on
+		lit += pop4[v & 15] + pop4[v >> 4];
+	}
+	uint32_t target = on_user;
+	if (lit) {
+		uint32_t max_on = (uint32_t)cap_pct * (PERIOD_US - P10_BLANK_US) * (n * 8) / (100u * lit);
+		if (max_on < 1) max_on = 1;
+		if (max_on < target) target = max_on;
+	}
+	uint32_t on = on_now;
+	if (target < on) on = target;                     // too much current: drop now
+	else if (target > on) on += (target - on + 7) / 8;  // back up over ~10 ticks (no flash)
+	if (on != on_now) apply_on((uint16_t)on);
+}
+
+uint8_t p10_power_percent(void)                       // on-time in use vs asked, 100 = not capped
+{
+	return on_user ? (uint8_t)((uint32_t)on_now * 100 / on_user) : 100;
 }
 
 void p10_blank(int on)

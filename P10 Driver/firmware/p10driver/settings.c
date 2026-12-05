@@ -23,7 +23,7 @@ void settings_defaults(void)
 {
 	cfg.address = 1;
 	cfg.tiles = 1;
-	cfg.brightness = 200;
+	cfg.brightness = 100;               // indoor default (was 200); the app can raise it
 	cfg.idle_mode = 1;
 }
 
