@@ -26,9 +26,6 @@
 #define P10_MAX_TILES 32        // tiles chained side by side (1 row) = 1024x16; limited by the 8 KB RAM
 #endif
 #define P10_H 16
-#ifndef P10_POWER_CAP_PCT
-#define P10_POWER_CAP_PCT 20    // most current allowed, % of "all LEDs on at full brightness" (p10_power_tick)
-#endif
 
 extern uint8_t p10_tiles;       // current tile count (1..P10_MAX_TILES)
 #define P10_W (32 * p10_tiles)
@@ -38,8 +35,6 @@ extern uint8_t p10_tiles;       // current tile count (1..P10_MAX_TILES)
 void p10_init(uint8_t tiles);
 void p10_set_tiles(uint8_t tiles);      // clears the display
 void p10_brightness(uint8_t level);     // 0 = off .. 255 = full
-void p10_power_tick(void);              // call every ~20 ms: dims a mostly-lit screen (power cap)
-uint8_t p10_power_percent(void);        // brightness kept by the cap, % (100 = not capped)
 void p10_blank(int on);                 // 1 = dark (keeps the brightness), 0 = back on
 uint32_t p10_millis(void);              // ms since p10_init (counted by the refresh timer)
 void p10_delay(uint32_t ms);

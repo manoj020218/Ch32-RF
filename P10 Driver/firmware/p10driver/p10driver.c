@@ -17,7 +17,7 @@
 
 #define FW_MAJOR 0
 #define FW_MINOR 7
-#define FW_PATCH 0   // 0.7.0: power cap (p10_power_tick), default brightness 100 for indoor; 0.6.0: runs after the bootloader (app at 0x1000); 0.5.1 scroll fix, 0.5.2 slower speeds
+#define FW_PATCH 1   // 0.7.1 = the 0.6.0 code again (0.7.0 power cap crashed on the bench 2026-12-06); 0.6.0: runs after the bootloader (app at 0x1000); 0.5.1 scroll fix, 0.5.2 slower speeds
 #define P_LED PC0
 #define P_BTN PD0          // to GND when pressed
 
@@ -438,13 +438,9 @@ int main(void)
 	show_now(M_TEXT);
 	stay_until = p10_millis() + 2000;
 
-	uint32_t led_next = 0, power_next = 0;
+	uint32_t led_next = 0;
 	for (;;) {
 		link_poll();
-		if ((int32_t)(p10_millis() - power_next) >= 0) {   // power cap: dim a mostly-lit screen
-			power_next = p10_millis() + 20;
-			p10_power_tick();
-		}
 		if (reset_after_reply) { p10_delay(20); NVIC_SystemReset(); }
 		screen_tick();
 		// Flash writing stops the chip for ~6 ms and bytes arriving then are lost,

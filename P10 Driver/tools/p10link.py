@@ -231,13 +231,15 @@ def main():
             "msg": (MESSAGE, bytes([1 if a.scroll else 0, a.speed, a.size]) + t),
             "two": (TWO_LINES, bytes([a.speed]) + "\n".join(a.text[:2]).encode("ascii")),
             "clock": (CLOCK, clock_payload(a.mode, a.tz)),
-            "bright": (BRIGHT, bytes([int(t or 200)])),
+            "bright": (BRIGHT, (lambda: bytes([int(t or 200)]))),
             "clear": (CLEAR, b""),
-            "idle": (IDLE, bytes([int(t or 1)])),
+            "idle": (IDLE, (lambda: bytes([int(t or 1)]))),
             "config": (CONFIG, bytes([a.tiles, a.addr])),
-            "pattern": (TEST, bytes([int(t or 2)])),
+            "pattern": (TEST, (lambda: bytes([int(t or 2)]))),
             "reset": (RESET, bytes([1 if a.factory else 0])),
         }[w]
+        if callable(payload):                         # number commands: parse only the one asked for
+            payload = payload()
         r = link.send(cmd, payload)
     if r is None:
         print("sent (broadcast, no reply)")

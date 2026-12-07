@@ -161,7 +161,7 @@ CE_PAD = {"C1": "10", "D2": "11"}[os.environ.get("RTC_CE", "C1")]   # DS1302 CE/
 # ---------------- ESP32-C3 SuperMini (the box's brain) ----------------
 u2 = place("Jenix_Modules:ESP32-C3_SuperMini", "U2", "ESP32-C3 SuperMini", 33 * G, 34 * G, FP + "ESP32-C3_SuperMini")
 MCU = "MCU1" if RTC else "CH32"      # rev 2: the panel MCU is not named on the board / Gerbers
-connect(u2, {"1": f"{MCU}_RX", "2": "C3_RX", **({"3": "AMP_SD", "9": "EXP_TX", "10": "EXP_RX", "13": "EXP_IO", "14": "C3_3V3"} if RTC else {}), "6": "I2S_DIN", "7": "I2S_LRC", "8": "I2S_BCLK",
+connect(u2, {"1": "C3_TX" if RTC else f"{MCU}_RX", "2": "C3_RX", **({"3": "AMP_SD", "9": "EXP_TX", "10": "EXP_RX", "13": "EXP_IO", "14": "C3_3V3"} if RTC else {}), "6": "I2S_DIN", "7": "I2S_LRC", "8": "I2S_BCLK",
              "12": "RESET_BTN", "15": "GND", "16": "+5V"})
 text("ESP32-C3 SuperMini (Wi-Fi, BLE, web page, voice)", 24 * G, 23 * G, 1.5)
 
@@ -170,7 +170,7 @@ u1 = place("Jenix_Modules:CH32V006F8P6_Module_etstore", "U1", "MCU1" if RTC else
            FP + "CH32V006F8P6_Module_etstore")
 connect(u1, {"1": "+5V", "2": "GND", "3": "SWIO", "4": "P10_LAT", "5": "P10_R", "6": "P10_CLK", "7": "P10_B",
              "8": "P10_A", "9": "P10_OE", "14": f"{MCU}_TX", "15": f"{MCU}_RX",
-             **({CE_PAD: "RTC_CE", "17": "RTC_CLK", "18": "RTC_DAT"} if RTC else {})})
+             **({CE_PAD: "RTC_CE", "17": "RTC_CLK", "18": "RTC_DAT", "16": f"{MCU}_NRST"} if RTC else {})})
 text("CH32V006 P10 driver (fw 0.6.0 + bootloader, updates through the C3)", 82 * G, 21 * G, 1.5)
 text("Module prog header VCC/GND/D1 sits in the VCC column (holes C1/D1/E1) - same nets as pins 1/2/3", 82 * G, 52 * G)
 
@@ -276,6 +276,27 @@ if RTC:
     power(d2["2"], "GND")
     text("C2/C3/C4 100nF ceramic next to the C3 5V, CH32 VCC and amp VIN pins. D2 TVS SMBJ6.0A (SMD, bottom side): 5 V spikes",
          10 * G, 98 * G)
+    # 2026-12-06: bench CH32 restarts when the P10 tile lights (5V dips at the module pins): bulk + ceramic at the CH32
+    c5 = place("Device:C_Polarized", "C5", "470uF 16V", 50 * G, 90 * G, "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm", fx=3.81)
+    power(c5["1"], "+5V")
+    power(c5["2"], "GND")
+    c6 = place("Device:C", "C6", "100nF", 57 * G, 90 * G, "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm", fx=3.81)
+    power(c6["1"], "+5V")
+    power(c6["2"], "GND")
+    text("C5 470uF 16V + C6 100nF right at the CH32 module VCC/GND: rides through the P10 tile's current pulses",
+         10 * G, 100 * G)
+    # 2026-12-07: bench - every C3 message reset the CH32 (C3 TX on D6 leaking into NRST on D7, the next pin)
+    r8 = place("Device:R", "R8", "1k", 64 * G, 90 * G, "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder", fx=3.81)
+    label(r8["1"], f"{MCU}_RX")
+    label(r8["2"], "C3_TX")
+    c7 = place("Device:C", "C7", "100nF", 71 * G, 90 * G, "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder", fx=3.81)
+    label(c7["1"], f"{MCU}_NRST")
+    power(c7["2"], "GND")
+    r9 = place("Device:R", "R9", "10k", 78 * G, 90 * G, "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder", fx=3.81)
+    label(r9["1"], f"{MCU}_NRST")
+    power(r9["2"], "+5V")                          # owner 2026-12-07: hold NRST firmly high (CH32 runs on 5 V)
+    text("R8 1k in the C3 TX -> CH32 RX line, C7 100nF NRST -> GND (SMD 1206, bottom side under the module): "
+         "R9 10k NRST -> 5V: a leak or glitch from RX (D6) cannot reset the CH32 (D7 NRST)", 10 * G, 102 * G)
 
 # ---------------- DS1302 RTC module (rev 2) ----------------
 if RTC:

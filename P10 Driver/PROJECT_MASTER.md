@@ -592,3 +592,35 @@ stays open, so each run is stopped after `ROUTE_TIMEOUT` s (the whole process tr
 - **Box restarting on NEXT (solved 2026-12-05):** `resetReason: brownout` the moment the voice started; the CH32
   kept running (runs on 5 V direct), the C3's 3.3 V regulator dropped out. Zero-PCB prototype had no bulk capacitor;
   adding one at the 5 V input fixed it. Rev 2.1 PCB already has C1 1000 uF 16 V on 5 V - always fit it.
+
+## 2026-12-06 — panel "ID 1" blinking: CH32 restarts when the tile lights (power, not firmware)
+
+- **Symptom:** "ID 1" comes and goes; CH32 log (WCH-LinkE `minichlink -T`) shows a fresh "P10 driver x.y.z" boot
+  line every few seconds. Twice a C3 install was cut off by a restart and left the panel app erased (LED stopped blinking).
+- **Cause:** 5 V at the CH32 module dips when the P10 tile draws its row pulses. Measured: PCB rail after SS34
+  5.5 V, module VCC-GND 3.6-4 V with "ID 1" lit (bad joint), 4.5-4.7 V average after resoldering (pulses deeper).
+  Same restarts with the C3 held in reset (nothing sent) and with 0.6.0 code: not firmware.
+- **Panel fw 0.7.1** = the 0.6.0 code with a new number (0.7.0 power cap is left out until it is re-tested on
+  clean power). **C3 Lite 2.1.3** carries 0.7.1 and no longer erases the panel for silence alone: it reinstalls only
+  a missing app, starts a good app found waiting in the bootloader, and needs 3 clean replies before any erase.
+- **PCB rev 2.1:** C5 470 uF 16 V (CP D8 P3.5) + C6 100 nF next to the CH32 module (U1 VCC/GND), on the free strip
+  under U1. Existing C3 100 nF stays under the module pins.
+- **Wiring rule:** P10 tile on its own 5 V adaptor (thick wires), control board on another; GNDs joined with one
+  short thick wire; never join the two +5 V; switch both on together. Keep the box rail 5.0-5.2 V (MAX98357A max 5.5 V).
+
+## 2026-12-07 — real cause of "ID 1": every C3 message reset the CH32
+
+- Bench: LinkE as the link (`tools/p10link.py COM41`), tile lit, all LEDs on at brightness 200: no restart. With the C3
+  (box 346C) it then ran 28 min (uptime 1692 s, 361 frames, 0 CRC errors), then "ID 1" again.
+- Listening on the panel TX (LinkE RX on D5, read-only) next to the CH32 debug log: the CH32 boots ~0.7 s after
+  **every** C3 ping (every 5.0 s), and its TX line drops to 0 at the ping. The C3 TX on D6 (RX) is reaching D7
+  (NRST), the next module pin (suspect a bridge / flux leak / wire touching). The LinkE's weaker TX did not trip it.
+  Note: attaching `minichlink -T` itself restarts the CH32 once - read the panel status passively instead.
+- **PCB rev 2.1:** R8 1k in series C3 TX (U2 pin 1, net C3_TX) -> CH32 RX (U1 pin 15), C7 100nF NRST (U1 pin 16,
+  net MCU1_NRST) -> GND. Both SMD 1206 on the bottom side under the module pins (hand-solder pads).
+- Follow-up 2026-12-07: the first CH32 module was damaged at D6/D7 (LinkE pings reset it too; replacement module
+  does not reset). Bench fix on the replacement: 690R C3 IO21 -> D6, 100nF D7 -> GND - working, endurance run started.
+- **PCB rev 2.1 (owner):** + **R9 10k NRST (U1 pin 16) -> +5V** (SMD 1206, bottom, next to C7): holds NRST firmly
+  high (~5x the internal pull-up), with C7 ~1 ms clean power-on reset.
+- Bench rule: switch the board supply on before plugging in the WCH-LinkE (its SWIO line back-powers an unpowered
+  board through the CH32 - LEDs of the CH32 and C3 glow dimly).
