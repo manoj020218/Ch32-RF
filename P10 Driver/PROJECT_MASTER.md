@@ -624,3 +624,6 @@ stays open, so each run is stopped after `ROUTE_TIMEOUT` s (the whole process tr
   high (~5x the internal pull-up), with C7 ~1 ms clean power-on reset.
 - Bench rule: switch the board supply on before plugging in the WCH-LinkE (its SWIO line back-powers an unpowered
   board through the CH32 - LEDs of the CH32 and C3 glow dimly).
+- **PCB rev 2.1 (owner, all through-hole for hand assembly):** R8 1k THT right at the C3 IO21 (between H1 and R2);
+  C7 100nF disc + R9 10k THT in the strip between U2/U3 and the CH32 top row, ~8 mm above D7 (NRST).
+  (AMP SD checked: R4 10k AMP_SD -> GND, AMP_SD = U3 pin 5 + C3 IO10; R2 is the RX divider, unrelated.)

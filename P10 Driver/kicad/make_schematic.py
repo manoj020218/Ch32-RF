@@ -286,16 +286,16 @@ if RTC:
     text("C5 470uF 16V + C6 100nF right at the CH32 module VCC/GND: rides through the P10 tile's current pulses",
          10 * G, 100 * G)
     # 2026-12-07: bench - every C3 message reset the CH32 (C3 TX on D6 leaking into NRST on D7, the next pin)
-    r8 = place("Device:R", "R8", "1k", 64 * G, 90 * G, "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder", fx=3.81)
+    r8 = place("Device:R", "R8", "1k", 64 * G, 90 * G, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal", fx=3.81)
     label(r8["1"], f"{MCU}_RX")
     label(r8["2"], "C3_TX")
-    c7 = place("Device:C", "C7", "100nF", 71 * G, 90 * G, "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder", fx=3.81)
+    c7 = place("Device:C", "C7", "100nF", 71 * G, 90 * G, "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm", fx=3.81)
     label(c7["1"], f"{MCU}_NRST")
     power(c7["2"], "GND")
-    r9 = place("Device:R", "R9", "10k", 78 * G, 90 * G, "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder", fx=3.81)
+    r9 = place("Device:R", "R9", "10k", 78 * G, 90 * G, "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal", fx=3.81)
     label(r9["1"], f"{MCU}_NRST")
     power(r9["2"], "+5V")                          # owner 2026-12-07: hold NRST firmly high (CH32 runs on 5 V)
-    text("R8 1k in the C3 TX -> CH32 RX line, C7 100nF NRST -> GND (SMD 1206, bottom side under the module): "
+    text("R8 1k (THT, at C3 IO21) in the C3 TX -> CH32 RX line, C7 100nF NRST -> GND (THT, above the module): "
          "R9 10k NRST -> 5V: a leak or glitch from RX (D6) cannot reset the CH32 (D7 NRST)", 10 * G, 102 * G)
 
 # ---------------- DS1302 RTC module (rev 2) ----------------

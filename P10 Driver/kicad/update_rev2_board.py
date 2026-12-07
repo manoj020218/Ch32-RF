@@ -44,17 +44,17 @@ ADD = {
     "C5": ("Capacitor_THT", "CP_Radial_D8.0mm_P3.50mm", 93.0, 99.6, 180, False),   # 470uF: pad 1 (+5V) right, toward U1 VCC
     "C6": (*CDISC, 83.6, 99.6, 180, False),
     # 2026-12-07: SMD 1206 on the bottom side, under the module's RX (pin 15) / NRST (pin 16) pads
-    "R8": ("Resistor_SMD", "R_1206_3216Metric_Pad1.30x1.75mm_HandSolder", 93.34, 79.6, 90, True),   # 1k C3 TX -> CH32 RX
-    "C7": ("Capacitor_SMD", "C_1206_3216Metric_Pad1.33x1.80mm_HandSolder", 90.8, 79.6, 90, True),  # 100nF NRST -> GND
-    "R9": ("Resistor_SMD", "R_1206_3216Metric_Pad1.30x1.75mm_HandSolder", 88.26, 79.6, 90, True),  # 10k NRST -> 5V                                         # 100nF beside C5
+    "R8": (*R0207, 46.0, 46.3, 0, False),        # 1k THT at the C3: pad 2 (C3_TX) above U2 pin 1 (IO21), between H1 and R2
+    "C7": (*CDISC, 77.0, 66.0, 0, False),       # 100nF NRST -> GND, THT: strip between U3/U2 and U1, label above it
+    "R9": (*R0207, 90.12, 66.0, 180, False),    # 10k NRST -> 5V, THT, pad 1 (NRST) right, above D7                                         # 100nF beside C5
 }
 VALUES = {"R3": "100k", "R4": "10k", "C2": "100nF", "C3": "100nF", "C4": "100nF", "R5": "33", "R6": "33", "R7": "33",
           "SW1": "RESET 6x6", "D2": "SMBJ6.0A", "J7": "EXPANSION",
           "C5": "470uF 16V", "C6": "100nF", "R8": "1k", "C7": "100nF", "R9": "10k"}
 # reference text positions (board mm, horizontal) where the default spot overlaps a neighbour
-REF_POS = {"R3": (91.0, 66.0), "R4": (89.3, 67.6), "C4": (104.2, 69.6),
+REF_POS = {"R3": (97.3, 66.0), "R4": (89.3, 69.6), "C4": (104.2, 69.6),
            "R5": (57.6, 87.9), "R6": (61.42, 87.9), "R7": (65.25, 87.9), "D2": (113.4, 74.6),
-           "J7": (47.95, 84.5), "R9": (85.8, 79.6), "C7": (90.8, 83.0), "R8": (95.8, 79.6)}
+           "J7": (47.95, 84.5), "R9": (86.3, 66.0), "C7": (78.25, 63.6)}
 RELOAD = [("U3", "MAX98357A_Breakout")]          # Jenix_Modules footprints changed in the library
 QC_BOX = (40.2, 51.5, 50.2, 68.5)                # S/N / date / QC box on the free left strip (top silk)
 
